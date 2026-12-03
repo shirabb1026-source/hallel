@@ -45,11 +45,18 @@ function hallel_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'hallel_enqueue_assets' );
 
+/** The About page in either language (template "אודותינו", or the original 'about' slug). */
+function hallel_is_about_page() {
+	return is_page( 'about' ) || is_page_template( 'page-about.php' );
+}
+
 function hallel_body_classes( $classes ) {
-	if ( is_page( 'about' ) ) {
+	// Based on the page template, not the slug, so the English pages (which
+	// need their own slugs) get the same styling as the Hebrew ones.
+	if ( hallel_is_about_page() ) {
 		$classes[] = 'hallel-about-page';
 	}
-	if ( is_page( array( 'projects', 'kamim-mehadash', 'contact' ) ) || is_post_type_archive('hallel_article') || is_singular('hallel_article') || is_singular('hallel_project') || is_post_type_archive('hallel_project') ) {
+	if ( is_page( array( 'projects', 'kamim-mehadash', 'contact' ) ) || is_page_template( array( 'page-projects.php', 'page-contact.php' ) ) || is_post_type_archive('hallel_article') || is_singular('hallel_article') || is_singular('hallel_project') || is_post_type_archive('hallel_project') ) {
 		$classes[] = 'hallel-inner-page';
 	}
 	return $classes;

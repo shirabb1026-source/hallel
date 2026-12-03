@@ -1,15 +1,15 @@
-	<?php if ( ! is_page( 'about' ) ) : ?>
+	<?php if ( ! hallel_is_about_page() ) : ?>
 	<!-- Closing scene -->
 	<section class="cta">
 		<div class="cta__stage">
-			<?php if ( is_page( 'about' ) ) : ?><span class="ourstory__light cta__shared-light" aria-hidden="true"></span><?php endif; ?>
+			<?php if ( hallel_is_about_page() ) : ?><span class="ourstory__light cta__shared-light" aria-hidden="true"></span><?php endif; ?>
 			<h2 class="cta__wordmark-title" aria-label="<?php echo esc_attr( hallel_t( 'קרן הלל', 'Hallel Foundation' ) ); ?>"><img src="<?php echo esc_url( hallel_content_url( 'closing_wordmark' ) ); ?>" alt="" aria-hidden="true"></h2>
 
 		</div>
 	</section>
 	<?php endif; ?>
 
-	<?php if ( ! is_page( 'about' ) ) : ?>
+	<?php if ( ! hallel_is_about_page() ) : ?>
 	<!-- ============================================================
 	     Application / contact form ("הגשת מועמדות").
 	     ============================================================ -->
