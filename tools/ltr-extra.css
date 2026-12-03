@@ -1,0 +1,3 @@
+/* ===== English (left-to-right) only — appended to the mirrored stylesheet ===== */
+/* the arrow drawn inside the Donate button points "forward" = right */
+.site-donate svg{transform:scaleX(-1);}

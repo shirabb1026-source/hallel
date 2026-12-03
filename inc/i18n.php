@@ -1,0 +1,183 @@
+<?php
+/**
+ * Language helpers for the Hebrew (default, RTL) / English (LTR) site.
+ *
+ * English copy lives here as defaults, so every English page reads well even
+ * before anything is typed into the English fields in wp-admin. Anything that
+ * is saved in an English field in wp-admin always wins over these defaults.
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+function hallel_lang() {
+	return function_exists( 'pll_current_language' ) ? (string) pll_current_language() : '';
+}
+
+function hallel_is_en() {
+	return 'en' === hallel_lang();
+}
+
+/** Pick the Hebrew or English string for the current page. */
+function hallel_t( $he, $en ) {
+	return hallel_is_en() ? $en : $he;
+}
+
+/** "Forward" arrow for buttons: points left in Hebrew, right in English. */
+function hallel_arrow() {
+	return is_rtl() ? '←' : '→';
+}
+
+function hallel_has_hebrew( $value ) {
+	return is_string( $value ) && preg_match( '/[\x{0590}-\x{05FF}]/u', $value );
+}
+
+/** Language of a post (used in wp-admin, where there is no "current" page language). */
+function hallel_post_lang( $post_id ) {
+	return function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $post_id ) : '';
+}
+
+/**
+ * Turn a link to a Hebrew page into the link to its English translation when
+ * the visitor is on the English site. External links, anchors-only links and
+ * pages without an English translation are left as they are.
+ */
+function hallel_lang_url( $url ) {
+	if ( ! hallel_is_en() || ! is_string( $url ) || '' === $url || '#' === $url[0] ) { return $url; }
+	$parts = wp_parse_url( $url );
+	if ( false === $parts ) { return $url; }
+	$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( ! empty( $parts['host'] ) && $parts['host'] !== $home_host ) { return $url; }
+	$path = isset( $parts['path'] ) ? trim( $parts['path'], '/' ) : '';
+	$frag = isset( $parts['fragment'] ) ? '#' . $parts['fragment'] : '';
+	if ( 'en' === $path || 0 === strpos( $path, 'en/' ) ) { return $url; }
+	if ( '' === $path ) {
+		return ( function_exists( 'pll_home_url' ) ? pll_home_url( 'en' ) : home_url( '/' ) ) . $frag;
+	}
+	if ( 'articles' === $path ) {
+		$link = get_post_type_archive_link( 'hallel_article' );
+		return $link ? $link . $frag : $url;
+	}
+	$post_id = url_to_postid( home_url( '/' . $path . '/' ) );
+	if ( $post_id && function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $post_id, 'en' );
+		if ( $translated ) { return get_permalink( $translated ) . $frag; }
+	}
+	return $url;
+}
+
+/** Header / footer menu link for one of the fixed items (home, about, projects, contact). */
+function hallel_nav_url( $item ) {
+	return hallel_lang_url( hallel_content_url( 'nav_' . $item . '_url' ) );
+}
+
+/** English default for a field: group is 'content', 'about', or 'project:{hebrew-slug}'. */
+function hallel_en_default( $group, $key ) {
+	$all = hallel_en_defaults();
+	if ( 0 === strpos( $group, 'project:' ) ) {
+		$slug = substr( $group, 8 );
+		return isset( $all['project'][ $slug ][ $key ] ) ? $all['project'][ $slug ][ $key ] : null;
+	}
+	return isset( $all[ $group ][ $key ] ) ? $all[ $group ][ $key ] : null;
+}
+
+function hallel_en_defaults() {
+	static $defaults = null;
+	if ( null !== $defaults ) { return $defaults; }
+	$defaults = array(
+		'content' => array(
+			'header_cta_text' => 'Donate',
+			'nav_home' => 'Home', 'nav_about' => 'About', 'nav_projects' => 'Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact',
+			'hero_title_1' => 'Creation. Zionism.', 'hero_title_2' => 'Meaning.',
+			'hero_text' => 'Cinema is how we tell who we are, where we come from and where we want to go.',
+			'hero_bold' => 'Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
+			'hero_tagline' => 'The future begins with the story we choose to tell.',
+			'story_title_1' => 'Cinema that tells', 'story_title_2' => 'the', 'story_title_accent' => 'Israeli story',
+			'story_lead' => 'Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.',
+			'story_text_1' => 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create from their own voice — free, bold, diverse work that stays true to them.',
+			'story_text_2' => 'Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don’t always find their place in the mainstream conversation.',
+			'initiatives_title' => 'Initiatives and', 'initiatives_accent' => 'social action',
+			'initiatives_sub' => 'We work to give room to new voices, support creators and connect cinema, people and Israeli society.',
+			'init_1_title' => 'Film development and production',
+			'init_1_text' => 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don’t always get a place.',
+			'init_2_title' => 'Social initiatives and action',
+			'init_2_text' => 'Professional mentoring for young creators, practical tools and support throughout the creative process — from the first idea to the finished film.',
+			'init_3_title' => 'Community and cultural impact',
+			'init_3_text' => 'Encouraging diverse, independent and unapologetic work that gives creators the freedom to tell their story their own way.',
+			'init_4_title' => 'Nurturing and mentoring creators',
+			'init_4_text' => 'Supporting the development and production of films with meaningful content that bring different stories and perspectives to the forefront.',
+			'projects_title' => 'Our', 'projects_accent' => 'projects',
+			'projects_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
+			'partners_title' => 'Our', 'partners_accent' => 'partners', 'partners_sub' => 'Partners on the journey, in creation and in impact.',
+			'partner_1_alt' => 'Sha’ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma’ale', 'partner_5_alt' => 'Partner', 'partner_6_alt' => 'Sapir College',
+			'trustees_title' => 'Board of', 'trustees_accent' => 'Trustees',
+			'trustees_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
+			'trustee_1_name' => 'Lorem Ipsum', 'trustee_1_role' => 'CEO of the association',
+			'trustee_2_name' => 'Lorem Ipsum', 'trustee_2_role' => 'CEO of the association',
+			'trustee_3_name' => 'Lorem Ipsum', 'trustee_3_role' => 'CEO of the association',
+			'trustee_4_name' => 'Lorem Ipsum', 'trustee_4_role' => 'CEO of the association',
+			'trustee_5_name' => 'Lorem Ipsum', 'trustee_5_role' => 'CEO of the association',
+			'ourstory_title' => 'The story', 'ourstory_title_2' => 'of the', 'ourstory_accent' => 'Hallel Foundation',
+			'ourstory_text_1' => 'Our story was born from the realization that the soundtrack of Israeli cinema had become too one-note over the years, leaving many voices and stories outside.',
+			'ourstory_text_2' => 'Hallel Foundation is here to throw the doors wide open, to give legitimacy to new voices and to bring the real mosaic of all of us to the screen.',
+			'ourstory_tagline' => 'Hallel Foundation. Israeli cinema, unapologetic.',
+			'form_title' => 'Submit your', 'form_title_accent' => 'application',
+			'form_name' => 'Name', 'form_phone' => 'Phone', 'form_email' => 'Email', 'form_message' => 'Message', 'form_submit' => 'Send',
+			'form_notice_success' => 'Your message was sent. We’ll get back to you soon.',
+			'form_notice_error' => 'We couldn’t send your message. Please try again.',
+			'footer_accessibility' => 'Accessibility statement', 'footer_privacy' => 'Privacy policy',
+		),
+		'about' => array(
+			'hero_1' => 'About us', 'hero_2' => 'Your story', 'hero_3' => 'deserves to be heard.',
+			'hero_4' => '<p>Some creators carry a true story, but at the start of the road it’s hard to find it a place. Hallel Foundation was founded to help these stories reach the screen.</p>',
+			'story_1' => 'Where did it all begin?', 'story_2' => 'There’s room for more voices', 'story_3' => 'in our cinema.',
+			'story_text' => '<p>Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator’s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to be there in the very first steps, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we’re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
+			'principles_1' => 'What matters to us along the way?', 'principles_2' => 'Trusting the creator.', 'principles_3' => 'Giving the story room.',
+			'principles_5' => 'A story with meaning',
+			'principles_6' => '<p>We believe in work that touches life here, provokes thought and leaves something behind even after the screen goes dark.</p>',
+			'principles_8' => 'The creator’s voice comes first',
+			'principles_9' => '<p>The foundation has no agenda it wants to impose on a film. It matters to us that the work stays true to the person who makes it, even when it is uncomfortable or unexpected.</p>',
+			'principles_11' => 'Room for those who haven’t been heard',
+			'principles_12' => '<p>Over the years, only some voices were heard in cinema. We want to widen the circle and make real room for a different point of view.</p>',
+			'timeline_1' => 'After October 7', 'timeline_2' => 'More than ever,', 'timeline_3' => 'we need to listen to another voice too.',
+			'timeline_text' => '<p>Since October 7, the question of which voices we hear — and which we don’t — has become more urgent for us. We saw how important it is to make room for questions, for different perspectives and for stories that don’t follow the beaten path.</p><p>It isn’t always easy to hear a voice that challenges what is familiar to us. But that is exactly where a real conversation can begin. We want to give creators the confidence to bring their story as they see it — honestly, without apology.</p>',
+		),
+		'project' => array(
+			'kamim-mehadash' => array(
+				'hero_kicker' => 'Project 01 · Processing, creation and rehabilitation',
+				'hero_title_1' => 'Rising', 'hero_title_accent' => 'again.',
+				'hero_lead' => '<p>Stories of injury, rehabilitation and hope from the heroes of the war — in their own voices.</p>',
+				'teaser_kicker' => 'Processing · Creation · Rehabilitation',
+				'teaser_lead' => 'When the camera becomes a tool for processing, creation and rehabilitation.',
+				'teaser_link_text' => 'To the project',
+				'story1_label' => 'About the project', 'story1_title_1' => 'Behind every injury', 'story1_title_accent' => 'there is a person and a story.',
+				'story1_text' => '<p>The “Swords of Iron” war left many wounded in body and soul. Behind every injury there is a person, a family and a path of coping and rehabilitation — a path worth listening to and giving room.</p><p>“Rising Again” is a project documenting the personal stories of soldiers wounded in the war. Through a series of short films, participants will be able to tell about their injury, about the lives that changed and about the hope that accompanies them on the road ahead.</p><p>Alongside the documentation, the project seeks to explore, together with participants and professional mentors, how far the camera and editing tools can support a process of emotional processing and rehabilitation.</p>',
+				'goals_kicker' => 'Why we do it', 'goals_title_1' => 'Giving the story room.', 'goals_title_accent' => 'And keeping it for tomorrow.',
+				'goal_1_title' => 'Listening to the personal voice',
+				'goal_1_text' => '<p>Giving the wounded a stage to tell, in their own way and words, what they went through, and raising awareness of the challenges they face in rehabilitation.</p>',
+				'goal_2_title' => 'Preserving the stories',
+				'goal_2_text' => '<p>Creating an authentic human archive for future generations — for memory, for inspiration and for getting to know the people behind the events of the war.</p>',
+				'goal_3_title' => 'Connecting creation and action',
+				'goal_3_text' => '<p>Connecting the world of cinema with meaningful social action, and enabling students to take part in documenting an important Israeli story.</p>',
+				'story2_label' => 'The Kfar Aza pilot', 'story2_title_1' => 'Starting in Kfar Aza.', 'story2_title_accent' => 'Learning together for what comes next.',
+				'story2_text' => '<p>The proposed first stage focuses on soldiers wounded in the battles at Kfar Aza, and includes a group of about 38 soldiers. Their stories carry deep personal, national and historical meaning.</p><p>The pilot is meant to build a sensitive, tailored way of working, to produce a first series of films and to learn from the encounter between participants, creators and professional mentors.</p><p>Drawing on the experience gained, we will explore expanding the project to wounded soldiers from other combat arenas and building partnerships to support the road ahead.</p>',
+				'process_kicker' => 'From first meeting to film', 'process_title_1' => 'A short film.', 'process_title_accent' => 'A story of a whole life.',
+				'step_1_title' => 'Meeting and listening',
+				'step_1_text' => '<p>Each film will focus on one wounded soldier or a small group. The research will give room to the moment of injury, the personal and emotional experience, the rehabilitation process and the look ahead.</p>',
+				'step_2_title' => 'Filming and editing',
+				'step_2_text' => '<p>According to the proposal, students from the film school at Sapir College will lead the research, filming, editing and production, accompanied by the teaching staff and professionals. Each student or team will be responsible for one film, up to about 12 minutes long.</p>',
+				'step_3_title' => 'Bringing the story to an audience',
+				'step_3_text' => '<p>The goal is to produce a series of quality films and make them accessible on a shared digital platform, with the option of screenings at festivals, educational institutions and media channels.</p>',
+			),
+			'livuy-prachei-yetzira' => array(
+				'hero_kicker' => 'Project 02 · Mentoring · Cinema · The next generation',
+				'hero_title_1' => 'Mentoring', 'hero_title_accent' => 'young creators.',
+				'hero_lead' => '<p>The program gives young creators who must make a final-project film professional mentoring from film students at film schools across the country.</p>',
+				'teaser_kicker' => 'Mentoring · Cinema · The next generation',
+				'teaser_lead' => 'Professional mentoring for young creators by film students.',
+				'teaser_link_text' => 'To the project',
+				'story1_label' => 'About the project', 'story1_title_1' => 'Mentoring the next generation', 'story1_title_accent' => 'of creators.',
+				'story1_text' => '<p>The project will take its first steps with students from 3 schools: Ma’ale, Sapir and Torat HaChaim. The program aims to make the professional tools the students learn accessible to high-school students.</p><p>This way, students in film tracks can bring out their very best. In recognition of their mentoring, the students will receive a scholarship to support their creative work and tuition.</p>',
+			),
+		),
+	);
+	return $defaults;
+}

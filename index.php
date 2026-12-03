@@ -11,7 +11,7 @@ get_header();
 		<div><?php the_excerpt(); ?></div>
 	</article>
 <?php endwhile; else : ?>
-	<p>לא נמצא תוכן.</p>
+	<p><?php echo esc_html( hallel_t( 'לא נמצא תוכן.', 'Nothing was found.' ) ); ?></p>
 <?php endif; ?>
 </main>
 <?php

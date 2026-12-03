@@ -3,7 +3,7 @@
 	<section class="cta">
 		<div class="cta__stage">
 			<?php if ( is_page( 'about' ) ) : ?><span class="ourstory__light cta__shared-light" aria-hidden="true"></span><?php endif; ?>
-			<h2 class="cta__wordmark-title" aria-label="קרן הלל"><img src="<?php echo esc_url( hallel_content_url( 'closing_wordmark' ) ); ?>" alt="" aria-hidden="true"></h2>
+			<h2 class="cta__wordmark-title" aria-label="<?php echo esc_attr( hallel_t( 'קרן הלל', 'Hallel Foundation' ) ); ?>"><img src="<?php echo esc_url( hallel_content_url( 'closing_wordmark' ) ); ?>" alt="" aria-hidden="true"></h2>
 
 		</div>
 	</section>
@@ -25,7 +25,7 @@
 				<input type="hidden" name="action" value="hallel_application">
 				<input type="hidden" name="return_url" value="<?php echo esc_url( get_permalink() . '#contact' ); ?>">
 				<?php wp_nonce_field( 'hallel_application', 'hallel_application_nonce' ); ?>
-				<div class="apply-form__trap" aria-hidden="true"><label for="apply-website">אתר</label><input type="text" id="apply-website" name="apply-website" tabindex="-1" autocomplete="off"></div>
+				<div class="apply-form__trap" aria-hidden="true"><label for="apply-website"><?php echo esc_html( hallel_t( 'אתר', 'Website' ) ); ?></label><input type="text" id="apply-website" name="apply-website" tabindex="-1" autocomplete="off"></div>
 				<div class="apply-form__field apply-form__field--name">
 					<label for="apply-name"><?php echo esc_html( hallel_content_value( 'form_name' ) ); ?></label>
 					<input type="text" id="apply-name" name="apply-name" autocomplete="name" required>
@@ -42,7 +42,7 @@
 					<label for="apply-message"><?php echo esc_html( hallel_content_value( 'form_message' ) ); ?></label>
 					<textarea id="apply-message" name="apply-message" rows="2" required></textarea>
 				</div>
-				<button type="submit" class="apply-form__submit"><?php echo esc_html( hallel_content_value( 'form_submit' ) ); ?> <span aria-hidden="true">&larr;</span></button>
+				<button type="submit" class="apply-form__submit"><?php echo esc_html( hallel_content_value( 'form_submit' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></button>
 			</form>
 
 		</div>

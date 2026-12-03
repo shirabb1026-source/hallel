@@ -56,7 +56,9 @@ function hallel_about_migrate_legacy( $values ) {
 }
 function hallel_about_value( $key ) {
  $values = hallel_about_migrate_legacy( get_post_meta( get_queried_object_id(), '_hallel_about_content', true ) );
- if ( is_array( $values ) && array_key_exists( $key, $values ) && '' !== $values[$key] ) return $values[$key];
+ $is_en = hallel_is_en();
+ if ( is_array( $values ) && array_key_exists( $key, $values ) && '' !== $values[$key] && ! ( $is_en && hallel_has_hebrew( $values[$key] ) ) ) return $values[$key];
+ if ( $is_en ) { $en = hallel_en_default( 'about', $key ); if ( null !== $en ) return $en; }
  foreach ( hallel_about_schema() as $group ) if ( isset( $group['fields'][$key] ) ) return $group['fields'][$key][2];
  return '';
 }
@@ -74,6 +76,12 @@ add_action( 'add_meta_boxes_page', function( $post ) {
 function hallel_about_metabox( $post ) {
  wp_nonce_field( 'hallel_save_about', 'hallel_about_nonce' );
  $values = hallel_about_migrate_legacy( get_post_meta( $post->ID, '_hallel_about_content', true ) );
+ if ( 'en' === hallel_post_lang( $post->ID ) ) {
+  foreach ( hallel_about_schema() as $group ) foreach ( $group['fields'] as $key => $field ) {
+   $en = hallel_en_default( 'about', $key );
+   if ( null !== $en && ( empty( $values[$key] ) || hallel_has_hebrew( $values[$key] ) ) ) { $values[$key] = $en; }
+  }
+ }
  echo '<div class="hallel-home-help"><strong>עריכת אודותינו — לפי סדר העמוד</strong><br>פתחי את האזור שתרצי לערוך. הכותרת מחולקת לשורה רגילה ולשורה בטורקיז, ולכל סקשן יש תיבת טקסט אחת עם אפשרות לעצב (מודגש, רשימות וכו׳).<br>לשמירת השינויים לחצי על <strong>עדכון</strong>. התפריט והפוטר נערכים באזור התוכן הכללי של האתר.</div>';
  hallel_render_fields( hallel_about_schema(), $values, 'hallel_about' );
  hallel_fields_assets();

@@ -119,11 +119,13 @@ function hallel_is_home_field( $key ) {
 
 function hallel_content_value( $key ) {
 	$options = get_option( 'hallel_content', array() );
+	$is_en = hallel_is_en();
 	if ( hallel_is_home_field( $key ) ) {
 		$home_id = hallel_home_page_id();
 		if ( $home_id ) {
 			$value = get_post_meta( $home_id, '_hallel_' . $key, true );
-			if ( '' !== $value ) { return $value; }
+			// On the English site a value still in Hebrew means "not translated yet".
+			if ( '' !== $value && ! ( $is_en && hallel_has_hebrew( $value ) ) ) { return $value; }
 		}
 	} elseif ( function_exists( 'pll_current_language' ) ) {
 		// Global header/footer fields aren't tied to a post, so translations
@@ -134,8 +136,12 @@ function hallel_content_value( $key ) {
 		$default_lang = function_exists( 'pll_default_language' ) ? pll_default_language() : '';
 		if ( $lang && $lang !== $default_lang ) {
 			$lang_key = $key . '_' . $lang;
-			if ( isset( $options[ $lang_key ] ) && '' !== $options[ $lang_key ] ) { return $options[ $lang_key ]; }
+			if ( isset( $options[ $lang_key ] ) && '' !== $options[ $lang_key ] && ! ( $is_en && hallel_has_hebrew( $options[ $lang_key ] ) ) ) { return $options[ $lang_key ]; }
 		}
+	}
+	if ( $is_en ) {
+		$en = hallel_en_default( 'content', $key );
+		if ( null !== $en ) { return $en; }
 	}
 	if ( isset( $options[ $key ] ) && '' !== $options[ $key ] ) { return $options[ $key ]; }
 	return hallel_field_default( $key );
@@ -194,7 +200,7 @@ function hallel_render_fields( $groups, $values, $name_prefix, $lang_suffix = ''
 			<div class="hallel-fields-grid">
 			<?php foreach ( $group['fields'] as $key => $field ) :
 				$field_key = $lang_suffix ? $key . '_' . $lang_suffix : $key;
-				$value = isset( $values[$field_key] ) && '' !== $values[$field_key] ? $values[$field_key] : ( $lang_suffix ? '' : $field[2] );
+				$value = isset( $values[$field_key] ) && '' !== $values[$field_key] ? $values[$field_key] : ( $lang_suffix ? (string) ( 'en' === $lang_suffix ? hallel_en_default( 'content', $key ) : '' ) : $field[2] );
 				$preview = 0 === strpos( $value, 'assets/' ) ? get_stylesheet_directory_uri() . '/' . $value : $value;
 				$is_video = 'media' === $field[1] && preg_match( '/\.(mp4|webm|mov)(\?.*)?$/i', $preview );
 				$field_label = $field[0] . ( $lang_suffix ? ' (English)' : '' ); ?>
@@ -308,8 +314,11 @@ function hallel_home_metabox( $post ) {
 	wp_nonce_field( 'hallel_save_home_content', 'hallel_home_nonce' );
 	$options = get_option( 'hallel_content', array() );
 	$values = array();
+	$is_en_page = 'en' === hallel_post_lang( $post->ID );
 	foreach ( hallel_home_groups() as $group ) foreach ( $group['fields'] as $key => $field ) {
 		$meta = get_post_meta( $post->ID, '_hallel_' . $key, true );
+		$en   = $is_en_page ? hallel_en_default( 'content', $key ) : null;
+		if ( null !== $en && ( '' === $meta || hallel_has_hebrew( $meta ) ) ) { $values[$key] = $en; continue; }
 		$values[$key] = '' !== $meta ? $meta : ( isset( $options[$key] ) && '' !== $options[$key] ? $options[$key] : $field[2] );
 	}
 	echo '<div class="hallel-home-help"><strong>עריכת עמוד הבית</strong><br>פתחי כל אזור, ערכי את השדות ולסיום לחצי על <strong>עדכון</strong> בראש העמוד.</div>';

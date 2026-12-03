@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html <?php language_attributes(); ?> dir="rtl">
+<html lang="<?php echo esc_attr( get_bloginfo( 'language' ) ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,7 @@
 					}
 				}
 				?>
-				<div class="site-lang-toggle pos-<?php echo esc_attr( $hallel_current_pos ); ?>" role="group" aria-label="שפה / Language">
+				<div class="site-lang-toggle pos-<?php echo esc_attr( $hallel_current_pos ); ?>" role="group" aria-label="<?php echo esc_attr( hallel_t( 'שפה', 'Language' ) ); ?>">
 					<span class="site-lang-toggle__thumb" aria-hidden="true"></span>
 					<?php foreach ( $hallel_lang_list as $hallel_lang ) : ?>
 					<a class="site-lang-toggle__opt<?php echo $hallel_lang['current_lang'] ? ' is-current' : ''; ?>" href="<?php echo esc_url( $hallel_lang['url'] ); ?>" <?php echo $hallel_lang['current_lang'] ? 'aria-current="true"' : ''; ?> lang="<?php echo esc_attr( $hallel_lang['locale'] ); ?>"><?php echo esc_html( strtoupper( $hallel_lang['slug'] ) ); ?></a>
@@ -45,13 +45,13 @@
 		endif;
 		?>
 
-		<a class="site-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<a class="site-logo" href="<?php echo esc_url( hallel_lang_url( home_url( '/' ) ) ); ?>">
 			<img src="<?php echo esc_url( hallel_content_url( 'header_logo' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>">
 		</a>
 
-		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button>
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="<?php echo esc_attr( hallel_t( 'פתיחת תפריט', 'Open menu' ) ); ?>"><span></span><span></span><span></span></button>
 
-		<nav class="site-nav" id="site-nav" aria-label="תפריט ראשי">
+		<nav class="site-nav" id="site-nav" aria-label="<?php echo esc_attr( hallel_t( 'תפריט ראשי', 'Main menu' ) ); ?>">
 
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
@@ -64,10 +64,10 @@
 				?>
 				<ul>
 					<?php foreach ( array( 'home', 'about', 'projects' ) as $item ) : ?>
-					<li><a <?php echo hallel_nav_is_current( hallel_content_url( 'nav_' . $item . '_url' ) ) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url( hallel_content_url( 'nav_' . $item . '_url' ) ); ?>"><?php echo esc_html( hallel_content_value( 'nav_' . $item ) ); ?></a></li>
+					<li><a <?php echo hallel_nav_is_current( hallel_nav_url( $item ) ) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url( hallel_nav_url( $item ) ); ?>"><?php echo esc_html( hallel_content_value( 'nav_' . $item ) ); ?></a></li>
 					<?php endforeach; ?><li>
-<a <?php echo (is_post_type_archive("hallel_article") || is_singular("hallel_article")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(home_url("/articles/")); ?>">מאמרים</a></li><li>
-<a <?php echo hallel_nav_is_current(hallel_content_url("nav_contact_url")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_content_url("nav_contact_url")); ?>"><?php echo esc_html(hallel_content_value("nav_contact")); ?></a></li>
+<a <?php echo (is_post_type_archive("hallel_article") || is_singular("hallel_article")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_lang_url(home_url("/articles/"))); ?>"><?php echo esc_html( hallel_t( 'מאמרים', 'Articles' ) ); ?></a></li><li>
+<a <?php echo hallel_nav_is_current(hallel_nav_url('contact')) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_nav_url('contact')); ?>"><?php echo esc_html(hallel_content_value("nav_contact")); ?></a></li>
 				</ul>
 				<?php
 			}

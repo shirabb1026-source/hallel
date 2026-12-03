@@ -67,7 +67,20 @@ function hallel_project_schema() { return array(
 
 function hallel_project_value( $post_id, $key ) {
 	$values = get_post_meta( $post_id, '_hallel_project_content', true );
-	if ( is_array( $values ) && array_key_exists( $key, $values ) && '' !== $values[ $key ] ) { return $values[ $key ]; }
+	$is_en  = 'en' === hallel_post_lang( $post_id );
+	if ( is_array( $values ) && array_key_exists( $key, $values ) && '' !== $values[ $key ] && ! ( $is_en && hallel_has_hebrew( $values[ $key ] ) ) ) { return $values[ $key ]; }
+	// English translation of a project: built-in English copy first, then the
+	// Hebrew original's value (images, video, step numbers...).
+	if ( $is_en && function_exists( 'pll_get_post' ) ) {
+		$source = pll_get_post( $post_id, function_exists( 'pll_default_language' ) ? pll_default_language() : 'he' );
+		if ( $source && (int) $source !== (int) $post_id ) {
+			$en = hallel_en_default( 'project:' . get_post_field( 'post_name', $source ), $key );
+			if ( null !== $en ) { return $en; }
+			$from_source = hallel_project_value( $source, $key );
+			if ( ! hallel_has_hebrew( $from_source ) ) { return $from_source; }
+			return '';
+		}
+	}
 	foreach ( hallel_project_schema() as $group ) { if ( isset( $group['fields'][ $key ] ) ) { return $group['fields'][ $key ][2]; } }
 	return '';
 }
@@ -84,6 +97,15 @@ add_action( 'add_meta_boxes_hallel_project', function ( $post ) {
 function hallel_project_metabox( $post ) {
 	wp_nonce_field( 'hallel_save_project', 'hallel_project_nonce' );
 	$values = get_post_meta( $post->ID, '_hallel_project_content', true );
+	if ( 'en' === hallel_post_lang( $post->ID ) ) {
+		$values = is_array( $values ) ? $values : array();
+		foreach ( hallel_project_schema() as $group ) { foreach ( $group['fields'] as $key => $field ) {
+			if ( empty( $values[ $key ] ) || hallel_has_hebrew( $values[ $key ] ) ) {
+				$value = hallel_project_value( $post->ID, $key );
+				if ( '' !== $value ) { $values[ $key ] = $value; }
+			}
+		} }
+	}
 	echo '<div class="hallel-home-help"><strong>עריכת הפרויקט — לפי סדר העמוד</strong><br>פתחי את האזור שתרצי לערוך. "למה אנחנו עושים את זה", "הסיפור — חלק שני" ו"שלבים בתהליך" הם אופציונליים — אם תשאירי את הכותרת שלהם ריקה, האזור לא יוצג בעמוד.<br>תמונת הכרטיס/הבאנר הראשי נלקחת מה"תמונה ראשית" (Featured Image) בצד העמוד. לשמירה לחצי על <strong>פרסום</strong> / <strong>עדכון</strong>.</div>';
 	hallel_render_fields( hallel_project_schema(), is_array( $values ) ? $values : array(), 'hallel_project' );
 	hallel_fields_assets();

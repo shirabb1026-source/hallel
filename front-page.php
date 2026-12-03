@@ -146,7 +146,7 @@ get_header();
 		</div>
 	</section>
 
-	<section class="projects" id="projects" aria-label="פרויקטים">
+	<section class="projects" id="projects" aria-label="<?php echo esc_attr( hallel_t( 'פרויקטים', 'Projects' ) ); ?>">
 		<div class="projects__stage">
 			<div class="projects__heading">
 				<h2><?php echo esc_html( hallel_content_value( 'projects_title' ) ); ?> <span><?php echo esc_html( hallel_content_value( 'projects_accent' ) ); ?></span></h2>
@@ -194,7 +194,7 @@ get_header();
 						<?php if ( $hallel_lead ) : ?><strong><?php echo esc_html( $hallel_lead ); ?></strong><?php endif; ?>
 						<span class="project-card__description"><?php echo esc_html( get_the_excerpt() ); ?></span>
 					</p>
-					<a href="<?php the_permalink(); ?>" class="project-card__link"><?php echo esc_html( $hallel_link_text ? $hallel_link_text : 'לפרויקט' ); ?> <span aria-hidden="true">&larr;</span></a>
+					<a href="<?php the_permalink(); ?>" class="project-card__link"><?php echo esc_html( $hallel_link_text ? $hallel_link_text : hallel_t( 'לפרויקט', 'To the project' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a>
 				</div>
 			</div>
 

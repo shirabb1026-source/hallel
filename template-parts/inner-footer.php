@@ -1,9 +1,9 @@
 <footer class="inner-footer">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( hallel_content_url( 'footer_logo' ) ); ?>" alt="קרן הלל"></a>
-	<nav aria-label="תפריט תחתון">
-		<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">אודותינו</a>
-		<a href="<?php echo esc_url( home_url( '/projects/' ) ); ?>">פרויקטים</a>
-		<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">צור קשר</a>
+	<a href="<?php echo esc_url( hallel_lang_url( home_url( '/' ) ) ); ?>"><img src="<?php echo esc_url( hallel_content_url( 'footer_logo' ) ); ?>" alt="<?php echo esc_attr( hallel_t( 'קרן הלל', 'Hallel Foundation' ) ); ?>"></a>
+	<nav aria-label="<?php echo esc_attr( hallel_t( 'תפריט תחתון', 'Footer menu' ) ); ?>">
+		<a href="<?php echo esc_url( hallel_lang_url( home_url( '/about/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'אודותינו', 'About' ) ); ?></a>
+		<a href="<?php echo esc_url( hallel_lang_url( home_url( '/projects/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'פרויקטים', 'Projects' ) ); ?></a>
+		<a href="<?php echo esc_url( hallel_lang_url( home_url( '/contact/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'צור קשר', 'Contact' ) ); ?></a>
 	</nav>
-	<p>יצירה · ציונות · משמעות</p>
+	<p><?php echo esc_html( hallel_t( 'יצירה · ציונות · משמעות', 'Creation · Zionism · Meaning' ) ); ?></p>
 </footer>

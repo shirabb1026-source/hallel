@@ -10,10 +10,10 @@
 			<div class="site-footer__center">
 				<nav class="site-footer__nav">
 					<?php foreach ( array( 'home', 'about', 'projects' ) as $item ) : ?>
-					<a <?php echo hallel_nav_is_current( hallel_content_url( 'nav_' . $item . '_url' ) ) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url( hallel_content_url( 'nav_' . $item . '_url' ) ); ?>"><?php echo esc_html( hallel_content_value( 'nav_' . $item ) ); ?></a>
+					<a <?php echo hallel_nav_is_current( hallel_nav_url( $item ) ) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url( hallel_nav_url( $item ) ); ?>"><?php echo esc_html( hallel_content_value( 'nav_' . $item ) ); ?></a>
 					<?php endforeach; ?>
-<a <?php echo (is_post_type_archive("hallel_article") || is_singular("hallel_article")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(home_url("/articles/")); ?>">מאמרים</a>
-<a <?php echo hallel_nav_is_current(hallel_content_url("nav_contact_url")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_content_url("nav_contact_url")); ?>"><?php echo esc_html(hallel_content_value("nav_contact")); ?></a>
+<a <?php echo (is_post_type_archive("hallel_article") || is_singular("hallel_article")) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_lang_url(home_url("/articles/"))); ?>"><?php echo esc_html( hallel_t( 'מאמרים', 'Articles' ) ); ?></a>
+<a <?php echo hallel_nav_is_current(hallel_nav_url('contact')) ? 'class="is-current" aria-current="page"' : ''; ?> href="<?php echo esc_url(hallel_nav_url('contact')); ?>"><?php echo esc_html(hallel_content_value("nav_contact")); ?></a>
 				</nav>
 				<div class="site-footer__social">
 					<a href="<?php echo esc_url( hallel_content_url( 'footer_facebook' ) ); ?>" aria-label="Facebook"><img src="<?php echo esc_url( hallel_content_url( 'footer_facebook_icon' ) ); ?>" alt=""></a>
@@ -27,7 +27,7 @@
 			</div>
 
 			<div class="site-footer__logo">
-				<img src="<?php echo esc_url( hallel_content_url( 'footer_logo' ) ); ?>" alt="קרן הלל">
+				<img src="<?php echo esc_url( hallel_content_url( 'footer_logo' ) ); ?>" alt="<?php echo esc_attr( hallel_t( 'קרן הלל', 'Hallel Foundation' ) ); ?>">
 			</div>
 
 		</div>

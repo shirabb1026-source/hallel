@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_stylesheet_directory() . '/inc/i18n.php';
 require_once get_stylesheet_directory() . '/inc/content-fields.php';
 require_once get_stylesheet_directory() . '/inc/about-fields.php';
 require_once get_stylesheet_directory() . '/inc/articles.php';
@@ -27,7 +28,14 @@ add_action( 'after_setup_theme', 'hallel_setup' );
 function hallel_enqueue_assets() {
 	$style_path = get_stylesheet_directory() . '/style.css';
 	$version    = file_exists( $style_path ) ? filemtime( $style_path ) : wp_get_theme()->get( 'Version' );
-	wp_enqueue_style( 'hallel-style', get_stylesheet_uri(), array(), $version );
+	// English (left-to-right) pages load a mirrored copy of style.css, generated
+	// by tools/build-ltr-css.sh — never edit style-ltr.css by hand.
+	$ltr_path = get_stylesheet_directory() . '/style-ltr.css';
+	if ( ! is_rtl() && file_exists( $ltr_path ) ) {
+		wp_enqueue_style( 'hallel-style', get_stylesheet_directory_uri() . '/style-ltr.css', array(), filemtime( $ltr_path ) );
+	} else {
+		wp_enqueue_style( 'hallel-style', get_stylesheet_uri(), array(), $version );
+	}
 	$story_scroll_path = get_stylesheet_directory() . '/assets/js/story-scroll.js';
 	wp_enqueue_script( 'hallel-story-scroll', get_stylesheet_directory_uri() . '/assets/js/story-scroll.js', array(), file_exists( $story_scroll_path ) ? filemtime( $story_scroll_path ) : $version, true );
 	$intro_path = get_stylesheet_directory() . '/assets/js/site-intro.js';
