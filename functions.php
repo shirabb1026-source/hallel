@@ -99,15 +99,20 @@ add_action( 'admin_post_hallel_application', 'hallel_handle_application' );
  * edges. Multibyte-safe (Hebrew, punctuation, etc).
  */
 function hallel_char_spans( $text, $class = 'hero__char' ) {
-	$chars = mb_str_split( $text );
+	// Letters of one word are kept together in a .hero__word so a line can
+	// only wrap between words (English words are long enough to break otherwise).
+	$chars   = mb_str_split( (string) $text );
+	$in_word = false;
 	foreach ( $chars as $i => $char ) {
-		printf(
-			'<span class="%1$s" style="--i:%2$d">%3$s</span>',
-			esc_attr( $class ),
-			(int) $i,
-			' ' === $char ? '&nbsp;' : esc_html( $char )
-		);
+		if ( ' ' === $char ) {
+			if ( $in_word ) { echo '</span>'; $in_word = false; }
+			echo ' ';
+			continue;
+		}
+		if ( ! $in_word ) { echo '<span class="hero__word">'; $in_word = true; }
+		printf( '<span class="%1$s" style="--i:%2$d">%3$s</span>', esc_attr( $class ), (int) $i, esc_html( $char ) );
 	}
+	if ( $in_word ) { echo '</span>'; }
 }
 
 /** Match navigation links, including project detail pages under Projects. */

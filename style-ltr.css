@@ -4,7 +4,7 @@ Theme Name: Hallel
 Theme URI: https://hallel.local
 Author: Keren Hallel
 Description: ערכת עיצוב מותאמת אישית לקרן הלל, בהשראת מסמך העיצוב ב-Figma.
-Version: 0.6.0
+Version: 0.6.2
 Text Domain: hallel
 GitHub Theme URI: shirabb1026-source/hallel
 Primary Branch: main
@@ -194,12 +194,11 @@ h1,h2,h3,p{ margin:0; }
 .hero__scene-label{
   position:absolute; top:56px; left:36px; z-index:6;
   font-family: var(--font-display); font-weight:400; letter-spacing:.05em;
-  font-size: 12px; color: var(--white);
-  direction: rtl;
+  font-size: 12px; color: var(--white);direction:ltr;
 }
 .hero__rec{
   position:absolute; bottom:40px; right:36px; z-index:6;
-  display:flex; align-items:center; gap:8px; direction: rtl;
+  display:flex; align-items:center; gap:8px;direction:ltr;
 }
 .hero__rec-text{
   font-family: var(--font-display); font-weight:700; letter-spacing:.08em;
@@ -548,12 +547,11 @@ h1,h2,h3,p{ margin:0; }
 .project-card__frame .br-h{ bottom:0; left:0; height:var(--thick); width:var(--arm-h); }
 .project-card__scene-label{
   position:absolute; top:16px; right:24px; z-index:3;
-  font-family: var(--font-display); font-size:12px; letter-spacing:.05em; color: var(--white);
-  direction: rtl;
+  font-family: var(--font-display); font-size:12px; letter-spacing:.05em; color: var(--white);direction:ltr;
 }
 .project-card__rec{
   position:absolute; top:16px; left:24px; z-index:3;
-  display:flex; align-items:center; gap:6px; direction: rtl;
+  display:flex; align-items:center; gap:6px;direction:ltr;
 }
 .project-card__rec-text{ font-family: var(--font-display); font-weight:700; font-size:12px; color: var(--white); }
 .project-card__rec-dot{ width:8px; height:8px; border-radius:50%; background:#ff0000; flex-shrink:0; }
@@ -569,8 +567,7 @@ h1,h2,h3,p{ margin:0; }
 .project-card__focus b{position:absolute;right:50%;top:50%;transform:translate(50%,-50%);font-family:Arial,sans-serif;font-size:clamp(18px,2vw,34px);font-weight:300;}
 .project-card__stamp{
   position:absolute; bottom:16px; right:50%; transform:translateX(50%); z-index:3;
-  font-family: var(--font-display); font-size:12px; letter-spacing:.05em; color: var(--white);
-  direction: rtl; white-space:nowrap;
+  font-family: var(--font-display); font-size:12px; letter-spacing:.05em; color: var(--white);direction:ltr; white-space:nowrap;
 }
 .project-card__body{ position:relative; z-index:3; text-align:left; max-width:520px; }
 .project-card__title{
@@ -1139,7 +1136,7 @@ h1,h2,h3,p{ margin:0; }
   .partners__logo-img{ height:3.85cqw; max-width:none; }
 }
 
-.cta__wordmark-title{position:absolute;z-index:2;right:0;left:0;top:27%;text-align:center;direction:rtl;color:#d8e5f1;opacity:.22;font-family:var(--font-display);font-size:clamp(54px,15vw,230px);font-weight:700;letter-spacing:.06em;line-height:1;}
+.cta__wordmark-title{position:absolute;z-index:2;right:0;left:0;top:27%;text-align:center;direction:ltr;color:#d8e5f1;opacity:.22;font-family:var(--font-display);font-size:clamp(54px,15vw,230px);font-weight:700;letter-spacing:.06em;line-height:1;}
 .cta__wordmark-title img{display:block;width:min(70vw,809px);height:auto;margin-inline:auto;filter:brightness(0) invert(1);}
 .cta{padding:0;background:var(--navy-deep);}
 .cta__stage{
@@ -2889,8 +2886,23 @@ body.hallel-inner-page .inner-closing>p{
   .testimonial-cards > .testimonial-card:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 11px);}
 }
 
+/* Letter-by-letter headings wrap only between words. */
+.hero__word{display:inline-block;white-space:nowrap;}
+
 
 /* ===== English (left-to-right) only — appended to the mirrored stylesheet ===== */
 /* the arrow drawn inside the Donate button points "forward" = right */
 .site-donate svg{transform:scaleX(-1);}
+
+/* Initiatives (desktop): English titles and texts are longer than the Hebrew ones. */
+@media (min-width:901px){
+  .initiatives__stage{height:42cqw;}
+  .initiatives__heading{right:auto;left:4.48cqw;width:40cqw;height:auto;}
+  .init-card{height:auto;min-height:17.083cqw;}
+}
+/* Directional photos are flipped so the mirrored English layout keeps the same composition. */
+.hallel-about-page .about-manifesto__woman{transform:scaleX(-1);}
+@media (max-width:900px){
+  .hero__bg video,.hero__bg img{object-position:90% 50%;transform:scaleX(-1);}
+}
 

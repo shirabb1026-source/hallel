@@ -18,7 +18,7 @@ get_header();
 <div class="site-banner-filmstrip" aria-hidden="true"></div>
 
 	<section class="projects-intro">
-		<p class="inner-kicker"><?php echo esc_html( hallel_t( 'מה קורה עכשיו', 'What’s happening now' ) ); ?></p>
+		<p class="inner-kicker"><?php echo esc_html( hallel_t( 'מה קורה עכשיו', 'What\'s happening now' ) ); ?></p>
 		<h2><?php echo esc_html( hallel_t( 'היוזמות', 'Initiatives' ) ); ?><br><span><?php echo esc_html( hallel_t( 'שכבר יצאו לדרך.', 'already under way.' ) ); ?></span></h2>
 		<p><?php echo esc_html( hallel_t( 'כל פרויקט מתחיל מצורך אמיתי ופוגש קבוצה אחרת של יוצרים. הדרך משתנה, אבל המטרה נשארת: לתת לסיפור מקום להפוך ליצירה.', 'Every project starts from a real need and meets a different group of creators. The path changes, but the goal stays the same: giving a story room to become a work of art.' ) ); ?></p>
 	</section>

@@ -1,3 +1,15 @@
 /* ===== English (left-to-right) only — appended to the mirrored stylesheet ===== */
 /* the arrow drawn inside the Donate button points "forward" = right */
 .site-donate svg{transform:scaleX(-1);}
+
+/* Initiatives (desktop): English titles and texts are longer than the Hebrew ones. */
+@media (min-width:901px){
+  .initiatives__stage{height:42cqw;}
+  .initiatives__heading{right:auto;left:4.48cqw;width:40cqw;height:auto;}
+  .init-card{height:auto;min-height:17.083cqw;}
+}
+/* Directional photos are flipped so the mirrored English layout keeps the same composition. */
+.hallel-about-page .about-manifesto__woman{transform:scaleX(-1);}
+@media (max-width:900px){
+  .hero__bg video,.hero__bg img{object-position:90% 50%;transform:scaleX(-1);}
+}
