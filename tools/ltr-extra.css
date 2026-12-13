@@ -20,3 +20,5 @@
   .hero__sub{max-width:30cqw;margin-inline:auto;}
 }
 .about-hero__chair img{transform:scaleX(-1);}
+.story__photo--right img{transform:scaleX(-1);}
+.story__photo--center img{transform:scaleX(-1);}

@@ -150,6 +150,10 @@ function hallel_content_value( $key ) {
 function hallel_content_url( $key ) {
 	$value = hallel_content_value( $key );
 	$value = preg_replace( '#^https?://assets/#i', 'assets/', $value );
+	// English pages use the logo with the English tagline, unless a custom logo was uploaded.
+	if ( hallel_is_en() ) {
+		$value = preg_replace( array( '#assets/images/logo\.svg$#', '#assets/images/footer-logo\.png$#' ), array( 'assets/images/logo-en.svg', 'assets/images/footer-logo-en.svg' ), $value );
+	}
 	return 0 === strpos( $value, 'assets/' ) ? get_stylesheet_directory_uri() . '/' . $value : $value;
 }
 

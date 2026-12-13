@@ -10,7 +10,8 @@
 <script>document.body.classList.add('site-intro-active');</script>
 
 <div class="site-intro" aria-hidden="true">
-	<img class="site-intro__logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/logo.svg?v=' . filemtime( get_stylesheet_directory() . '/assets/images/logo.svg' ) ); ?>" alt="">
+	<?php $hallel_intro_logo = hallel_is_en() ? 'logo-en.svg' : 'logo.svg'; ?>
+	<img class="site-intro__logo" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/' . $hallel_intro_logo . '?v=' . filemtime( get_stylesheet_directory() . '/assets/images/' . $hallel_intro_logo ) ); ?>" alt="">
 </div>
 
 <header class="site-header">
