@@ -416,17 +416,25 @@
 
     textNodes.forEach((node) => {
       const fragment = document.createDocumentFragment();
+      // Letters of one word share a .section-title__word so lines only wrap between words.
+      let word = null;
       [...node.nodeValue].forEach((character) => {
         if (/\s/.test(character)) {
+          word = null;
           fragment.append(document.createTextNode(character));
           return;
+        }
+        if (!word) {
+          word = document.createElement('span');
+          word.className = 'section-title__word';
+          fragment.append(word);
         }
         const span = document.createElement('span');
         span.className = 'section-title__char';
         span.setAttribute('aria-hidden', 'true');
         span.style.setProperty('--title-char-index', index++);
         span.textContent = character;
-        fragment.append(span);
+        word.append(span);
       });
       node.replaceWith(fragment);
     });

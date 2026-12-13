@@ -3,7 +3,7 @@ Theme Name: Hallel
 Theme URI: https://hallel.local
 Author: Keren Hallel
 Description: ערכת עיצוב מותאמת אישית לקרן הלל, בהשראת מסמך העיצוב ב-Figma.
-Version: 0.6.2
+Version: 0.6.3
 Text Domain: hallel
 GitHub Theme URI: shirabb1026-source/hallel
 Primary Branch: main
@@ -502,7 +502,7 @@ h1,h2,h3,p{ margin:0; }
 .projects__stage{ display:flex; flex-direction:column; gap:24px; max-width: var(--container); margin-inline:auto; }
 .projects__heading{text-align:right;color:var(--navy);}
 .projects__heading h2{font-family:var(--font-display);font-size:clamp(28px,7vw,44px);line-height:1.1;}
-.projects__heading h2 > span:not(.section-title__char){color:var(--cyan);}
+.projects__heading h2 > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
 .projects__heading p{font-family:var(--font-body);font-size:15px;margin-top:8px;}
 .projects__desktop-break{display:none;}
 .project-card{
@@ -709,7 +709,7 @@ h1,h2,h3,p{ margin:0; }
   font-family: var(--font-display); font-weight:700; color:var(--navy);
   font-size: clamp(28px,7vw,44px); line-height:1.15; margin-bottom:8px;
 }
-.partners__title > span:not(.section-title__char){color:var(--cyan);}
+.partners__title > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
 .partners__sub{ font-family: var(--font-body); font-size:14px; color:var(--navy); }
 .partners__logos{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
@@ -763,7 +763,7 @@ h1,h2,h3,p{ margin:0; }
   font-family: var(--font-display); font-weight:700; color:var(--navy);
   font-size: clamp(26px,7vw,32px); line-height:1.15; margin-bottom:8px;
 }
-.testimonials__title > span:not(.section-title__char){color:var(--cyan);}
+.testimonials__title > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
 .testimonials__sub{ font-family: var(--font-body); font-size:14px; color:var(--navy); }
 .testimonial-cards{
   display:flex; flex-wrap:wrap; justify-content:center; gap:16px;
@@ -1797,7 +1797,7 @@ body.site-intro-active{overflow:hidden;}
 section[id]{scroll-margin-top:76px;}
 .apply-form__trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .apply-form__notice{color:var(--navy);background:#e7faff;border-inline-start:4px solid var(--cyan);padding:10px 14px;margin:0 0 16px;font-family:var(--font-body);font-size:14px;line-height:1.5;}
-.apply-form__title > span:not(.section-title__char){color:var(--cyan);}
+.apply-form__title > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
 .apply-form__field :is(input,textarea):focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-bottom-color:var(--navy);}
 .apply-form__submit:hover,.apply-form__submit:focus-visible{background:var(--cyan);filter:brightness(.94);}
 .site-footer__nav a:hover,.site-footer__nav a:focus-visible{text-decoration:underline;text-underline-offset:4px;}
@@ -1807,7 +1807,7 @@ section[id]{scroll-margin-top:76px;}
 @media (min-width:901px){
   .apply-form__card{height:26.6cqw;}
   .apply-form__title{font-size:3.7cqw;top:4.9cqw;width:30cqw;}
-  .apply-form__title > span:not(.section-title__char){color:var(--cyan);}
+  .apply-form__title > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
   .apply-form__field input,.apply-form__field textarea{border-bottom-color:rgba(1,41,75,.65);}
   .apply-form__field textarea{height:1.7cqw;min-height:1.7cqw;resize:none;}
   .apply-form__submit{top:23cqw;background:var(--cyan);z-index:5;}
@@ -1919,13 +1919,13 @@ section[id]{scroll-margin-top:76px;}
 .projects__heading h2,
 .partners__title,
 .apply-form__title{color:var(--navy);}
-.projects__heading h2 > span:not(.section-title__char),
-.partners__title > span:not(.section-title__char),
-.apply-form__title > span:not(.section-title__char){color:var(--cyan);}
+.projects__heading h2 > span:not(.section-title__char):not(.section-title__word),
+.partners__title > span:not(.section-title__char):not(.section-title__word),
+.apply-form__title > span:not(.section-title__char):not(.section-title__word){color:var(--cyan);}
 .testimonials__title{color:var(--white);}
 .testimonials__title > .section-title__char{color:var(--white);}
-.testimonials__title > span:not(.section-title__char),
-.testimonials__title > span:not(.section-title__char) .section-title__char{color:var(--cyan);}
+.testimonials__title > span:not(.section-title__char):not(.section-title__word),
+.testimonials__title > span:not(.section-title__char):not(.section-title__word) .section-title__char{color:var(--cyan);}
 @media (min-width:901px){
   :is(.story__heading-line2,.initiatives__title,.projects__heading h2,.partners__title,.testimonials__title,.ourstory__heading-line2,.apply-form__title){
     font-size:3.333cqw;
@@ -2889,4 +2889,4 @@ body.hallel-inner-page .inner-closing>p{
 }
 
 /* Letter-by-letter headings wrap only between words. */
-.hero__word{display:inline-block;white-space:nowrap;}
+.hero__word,.section-title__word{display:inline-block;white-space:nowrap;}
