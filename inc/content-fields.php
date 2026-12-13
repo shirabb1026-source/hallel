@@ -32,10 +32,10 @@ function hallel_content_schema() {
 		) ),
 		'initiatives' => array( 'label' => 'עמוד הבית — יוזמות', 'fields' => array(
 			'initiatives_title' => array( 'כותרת', 'text', 'יוזמות ועשייה' ), 'initiatives_accent' => array( 'מילה בצבע', 'text', 'חברתית' ), 'initiatives_sub' => array( 'כותרת משנה', 'textarea', 'אנחנו פועלים כדי לתת מקום לקולות חדשים, לתמוך ביוצרים ולחבר בין קולנוע, אנשים והחברה הישראלית.' ),
-			'init_1_title' => array( 'כרטיס 1 — כותרת', 'text', 'פיתוח והפקת סרטים' ), 'init_1_text' => array( 'כרטיס 1 — טקסט', 'textarea', 'יצירת חיבורים בין יוצרים, קהילות וקבוצות שונות בחברה, ועידוד שיח שמאפשר להכיר קולות וסיפורים שלא תמיד מקבלים מקום.' ), 'init_1_icon' => array( 'כרטיס 1 — אייקון', 'media', 'assets/icons/icon-init-a.svg' ),
-			'init_2_title' => array( 'כרטיס 2 — כותרת', 'text', 'יוזמות ועשיה חברתיות' ), 'init_2_text' => array( 'כרטיס 2 — טקסט', 'textarea', 'ליווי מקצועי ליוצרים צעירים, מתן כלים מעשיים ותמיכה בתהליך היצירה — מהרעיון הראשון ועד לסרט המוגמר.' ), 'init_2_icon' => array( 'כרטיס 2 — אייקון', 'media', 'assets/icons/icon-community.svg' ),
-			'init_3_title' => array( 'כרטיס 3 — כותרת', 'text', 'קהילה והשפעה תרבותית' ), 'init_3_text' => array( 'כרטיס 3 — טקסט', 'textarea', 'עידוד יצירה מגוונת, עצמאית ולא מתנצלת, שנותנת ליוצרים את החופש לספר את הסיפור שלהם בדרך שלהם.' ), 'init_3_icon' => array( 'כרטיס 3 — אייקון', 'media', 'assets/icons/icon-init-c.svg' ),
-			'init_4_title' => array( 'כרטיס 4 — כותרת', 'text', 'טיפוח וליווי יוצרים' ), 'init_4_text' => array( 'כרטיס 4 — טקסט', 'textarea', 'תמיכה בפיתוח ובהפקה של סרטים עם תוכן משמעותי, שמביאים סיפורים ונקודות מבט שונות לקדמת הבמה.' ), 'init_4_icon' => array( 'כרטיס 4 — אייקון', 'media', 'assets/icons/icon-init-d.svg' ),
+			'init_1_title' => array( 'כרטיס 1 — כותרת', 'text', 'טיפוח וליווי יוצרים' ), 'init_1_text' => array( 'כרטיס 1 — טקסט', 'textarea', 'ליווי מקצועי ליוצרים צעירים, מתן כלים מעשיים ותמיכה בתהליך היצירה — מהרעיון הראשון ועד לסרט המוגמר.' ), 'init_1_icon' => array( 'כרטיס 1 — אייקון', 'media', 'assets/icons/icon-init-a.svg' ),
+			'init_2_title' => array( 'כרטיס 2 — כותרת', 'text', 'קהילה והשפעה תרבותית' ), 'init_2_text' => array( 'כרטיס 2 — טקסט', 'textarea', 'יצירת חיבורים בין יוצרים, קהילות וקבוצות שונות בחברה, ועידוד שיח שמאפשר להכיר קולות וסיפורים שלא תמיד מקבלים מקום.' ), 'init_2_icon' => array( 'כרטיס 2 — אייקון', 'media', 'assets/icons/icon-community.svg' ),
+			'init_3_title' => array( 'כרטיס 3 — כותרת', 'text', 'יוזמות ועשיה חברתיות' ), 'init_3_text' => array( 'כרטיס 3 — טקסט', 'textarea', 'עידוד יצירה מגוונת, עצמאית ולא מתנצלת, שנותנת ליוצרים את החופש לספר את הסיפור שלהם בדרך שלהם.' ), 'init_3_icon' => array( 'כרטיס 3 — אייקון', 'media', 'assets/icons/icon-init-c.svg' ),
+			'init_4_title' => array( 'כרטיס 4 — כותרת', 'text', 'פיתוח והפקת סרטים' ), 'init_4_text' => array( 'כרטיס 4 — טקסט', 'textarea', 'תמיכה בפיתוח ובהפקה של סרטים עם תוכן משמעותי, שמביאים סיפורים ונקודות מבט שונות לקדמת הבמה.' ), 'init_4_icon' => array( 'כרטיס 4 — אייקון', 'media', 'assets/icons/icon-init-d.svg' ),
 		) ),
 		'projects' => array( 'label' => 'עמוד הבית — פרויקטים', 'fields' => array(
 			'projects_title' => array( 'כותרת', 'text', 'הפרויקטים' ), 'projects_accent' => array( 'מילה בצבע', 'text', 'שלנו' ), 'projects_sub' => array( 'כותרת משנה', 'textarea', 'המיזמים שנועדו לתת מקום לקולות חדשים ולעזור ליוצרים להפוך את הסיפור שלהם ליצירה.' ),
@@ -48,11 +48,11 @@ function hallel_content_schema() {
 			'partner_2_logo' => array( 'שותף 2 — לוגו', 'media', 'assets/images/partner-2.png' ), 'partner_2_alt' => array( 'שותף 2 — שם', 'text', 'דרכא' ),
 			'partner_3_logo' => array( 'שותף 3 — לוגו', 'media', 'assets/images/partner-3.png' ), 'partner_3_alt' => array( 'שותף 3 — שם', 'text', 'בית הספר לקולנוע' ),
 			'partner_4_logo' => array( 'שותף 4 — לוגו', 'media', 'assets/images/partner-4.png' ), 'partner_4_alt' => array( 'שותף 4 — שם', 'text', 'מעלה' ),
-			'partner_5_logo' => array( 'שותף 5 — לוגו', 'media', 'assets/images/partner-5.png' ), 'partner_5_alt' => array( 'שותף 5 — שם', 'text', 'שותף' ),
+			'partner_5_logo' => array( 'שותף 5 — לוגו', 'media', 'assets/images/partner-5.png' ), 'partner_5_alt' => array( 'שותף 5 — שם', 'text', 'כפר עזה' ),
 			'partner_6_logo' => array( 'שותף 6 — לוגו', 'media', 'assets/images/partner-6.png' ), 'partner_6_alt' => array( 'שותף 6 — שם', 'text', 'מכללת ספיר' ),
 		) ),
 		'trustees' => array( 'label' => 'עמוד הבית — חבר נאמנים', 'fields' => array(
-			'trustees_title' => array( 'חבר נאמנים — כותרת', 'text', 'חבר' ), 'trustees_accent' => array( 'חבר נאמנים — מילה בצבע', 'text', 'נאמנים' ), 'trustees_sub' => array( 'חבר נאמנים — משנה', 'textarea', 'המיזמים שנועדו לתת מקום לקולות חדשים ולעזור ליוצרים להפוך את הסיפור שלהם ליצירה.' ),
+			'trustees_title' => array( 'חבר נאמנים — כותרת', 'text', 'חבר' ), 'trustees_accent' => array( 'חבר נאמנים — מילה בצבע', 'text', 'נאמנים' ), 'trustees_sub' => array( 'חבר נאמנים — משנה', 'textarea', 'האנשים שמלווים את קרן הלל ושומרים על הדרך שלה.' ),
 			'trustee_1_name' => array( 'נאמן 1 — שם', 'text', 'לורם איפסום' ), 'trustee_1_role' => array( 'נאמן 1 — תפקיד', 'text', 'מנכ״ל עמותת' ), 'trustee_1_photo' => array( 'נאמן 1 — תמונה', 'media', 'assets/images/testimonial-1.jpg' ),
 			'trustee_2_name' => array( 'נאמן 2 — שם', 'text', 'לורם איפסום' ), 'trustee_2_role' => array( 'נאמן 2 — תפקיד', 'text', 'מנכ״ל עמותת' ), 'trustee_2_photo' => array( 'נאמן 2 — תמונה', 'media', 'assets/images/testimonial-2.jpg' ),
 			'trustee_3_name' => array( 'נאמן 3 — שם', 'text', 'לורם איפסום' ), 'trustee_3_role' => array( 'נאמן 3 — תפקיד', 'text', 'מנכ״ל עמותת' ), 'trustee_3_photo' => array( 'נאמן 3 — תמונה', 'media', 'assets/images/testimonial-3.jpg' ),

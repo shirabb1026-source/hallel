@@ -96,20 +96,20 @@ function hallel_en_defaults() {
 			'story_text_2' => 'The Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.',
 			'initiatives_title' => 'Initiatives and', 'initiatives_accent' => 'social action',
 			'initiatives_sub' => 'We work to give room to new voices, support creators and connect cinema, people and Israeli society.',
-			'init_1_title' => 'Film development and production',
-			'init_1_text' => 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always find a place.',
-			'init_2_title' => 'Social initiatives and action',
-			'init_2_text' => 'Professional mentoring for young creators, practical tools and support throughout the creative process — from the first idea to the finished film.',
-			'init_3_title' => 'Community and cultural impact',
+			'init_1_title' => 'Nurturing and mentoring creators',
+			'init_1_text' => 'Professional mentoring for young creators, practical tools and support throughout the creative process — from the first idea to the finished film.',
+			'init_2_title' => 'Community and cultural impact',
+			'init_2_text' => 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always find a place.',
+			'init_3_title' => 'Social initiatives and action',
 			'init_3_text' => 'Encouraging diverse, independent and unapologetic work that gives creators the freedom to tell their story their own way.',
-			'init_4_title' => 'Nurturing and mentoring creators',
+			'init_4_title' => 'Film development and production',
 			'init_4_text' => 'Supporting the development and production of films with meaningful content that bring different stories and perspectives to the forefront.',
 			'projects_title' => 'Our', 'projects_accent' => 'projects',
 			'projects_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
 			'partners_title' => 'Our', 'partners_accent' => 'partners', 'partners_sub' => 'Partners on the journey, in creation and in impact.',
-			'partner_1_alt' => 'Sha\'ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma\'aleh', 'partner_5_alt' => 'Partner', 'partner_6_alt' => 'Sapir College',
+			'partner_1_alt' => 'Sha\'ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma\'aleh', 'partner_5_alt' => 'Kfar Aza', 'partner_6_alt' => 'Sapir College',
 			'trustees_title' => 'Board of', 'trustees_accent' => 'Trustees',
-			'trustees_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
+			'trustees_sub' => 'The people who guide the Hallel Foundation and keep it on its path.',
 			'trustee_1_name' => 'Lorem Ipsum', 'trustee_1_role' => 'CEO of the association',
 			'trustee_2_name' => 'Lorem Ipsum', 'trustee_2_role' => 'CEO of the association',
 			'trustee_3_name' => 'Lorem Ipsum', 'trustee_3_role' => 'CEO of the association',
@@ -208,12 +208,19 @@ function hallel_en_norm( $v ) {
 }
 function hallel_en_apply_change( $value, $old, $new, $partial ) {
 	if ( ! is_string( $value ) || '' === $value ) { return $value; }
+	// Values saved from the editor are plain text (paragraphs split by blank lines).
+	if ( false === strpos( $value, '<' ) && false !== strpos( $old, '<p>' ) ) {
+		$plain = function ( $h ) { return trim( wp_strip_all_tags( str_replace( '</p><p>', "\n\n", $h ) ) ); };
+		$old = $plain( $old ); $new = $plain( $new );
+		if ( $partial ) { return false !== strpos( hallel_en_norm( $value ), hallel_en_norm( $old ) ) ? str_replace( hallel_en_norm( $old ), hallel_en_norm( $new ), hallel_en_norm( $value ) ) : $value; }
+		return hallel_en_norm( $value ) === hallel_en_norm( $old ) ? $new : $value;
+	}
 	$nv = hallel_en_norm( $value ); $no = hallel_en_norm( $old );
 	if ( $partial ) { return false !== strpos( $nv, $no ) ? str_replace( $no, hallel_en_norm( $new ), $nv ) : $value; }
 	return $nv === $no ? $new : $value;
 }
 add_action( 'admin_init', function () {
-	if ( (int) get_option( 'hallel_en_copy_rev', 0 ) >= 2 || ! function_exists( 'pll_get_post' ) ) { return; }
+	if ( (int) get_option( 'hallel_en_copy_rev', 0 ) >= 3 || ! function_exists( 'pll_get_post' ) ) { return; }
 	$changes = hallel_en_copy_changes();
 	// Home page (one meta field per key).
 	$home = (int) get_option( 'page_on_front' );
@@ -243,7 +250,8 @@ add_action( 'admin_init', function () {
 	}
 	if ( is_array( $about_vals ) ) { update_post_meta( $about_en, '_hallel_about_content', $about_vals ); }
 	foreach ( $project_vals as $id => $vals ) { if ( is_array( $vals ) ) { update_post_meta( $id, '_hallel_project_content', $vals ); } }
-	update_option( 'hallel_en_copy_rev', 2 );
+	hallel_copy_rev3( $home, $home_en );
+	update_option( 'hallel_en_copy_rev', 3 );
 } );
 
 /**
@@ -258,3 +266,38 @@ add_filter( 'the_title', 'hallel_straight_apostrophes', 20 );
 add_filter( 'the_content', function ( $html ) {
 	return preg_replace_callback( '#<h[1-6][^>]*>.*?</h[1-6]>#is', function ( $m ) { return hallel_straight_apostrophes( $m[0] ); }, $html );
 }, 20 );
+
+/**
+ * Copy fixes on both home pages (Hebrew and English): the four initiative
+ * cards get titles and texts that match each other and their icons, the
+ * trustees intro gets its own sentence, and partner 5 gets its name.
+ * Each value is changed only while it still has the old wording.
+ */
+function hallel_copy_rev3( $home_he, $home_en ) {
+	$sets = array(
+		'he' => array( 'titles' => array( 'פיתוח והפקת סרטים', 'יוזמות ועשיה חברתיות', 'קהילה והשפעה תרבותית', 'טיפוח וליווי יוצרים' ), 'texts' => array( 'יצירת חיבורים בין יוצרים, קהילות וקבוצות שונות בחברה, ועידוד שיח שמאפשר להכיר קולות וסיפורים שלא תמיד מקבלים מקום.', 'ליווי מקצועי ליוצרים צעירים, מתן כלים מעשיים ותמיכה בתהליך היצירה — מהרעיון הראשון ועד לסרט המוגמר.', 'עידוד יצירה מגוונת, עצמאית ולא מתנצלת, שנותנת ליוצרים את החופש לספר את הסיפור שלהם בדרך שלהם.', 'תמיכה בפיתוח ובהפקה של סרטים עם תוכן משמעותי, שמביאים סיפורים ונקודות מבט שונות לקדמת הבמה.' ), 'sub' => array( 'המיזמים שנועדו לתת מקום לקולות חדשים ולעזור ליוצרים להפוך את הסיפור שלהם ליצירה.', 'האנשים שמלווים את קרן הלל ושומרים על הדרך שלה.' ), 'p5' => array( 'שותף', 'כפר עזה' ) ),
+		'en' => array( 'titles' => array( 'Film development and production', 'Social initiatives and action', 'Community and cultural impact', 'Nurturing and mentoring creators' ), 'texts' => array( 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always find a place.', 'Professional mentoring for young creators, practical tools and support throughout the creative process — from the first idea to the finished film.', 'Encouraging diverse, independent and unapologetic work that gives creators the freedom to tell their story their own way.', 'Supporting the development and production of films with meaningful content that bring different stories and perspectives to the forefront.' ), 'sub' => array( 'Initiatives that make room for new voices and help creators turn their story into a work of art.', 'The people who guide the Hallel Foundation and keep it on its path.' ), 'p5' => array( 'Partner', 'Kfar Aza' ) ),
+	);
+	foreach ( array( 'he' => $home_he, 'en' => $home_en ) as $lang => $id ) {
+		if ( ! $id ) { continue; }
+		$set = $sets[ $lang ];
+		$get = function ( $key, $fallback ) use ( $id ) { $v = get_post_meta( $id, '_hallel_' . $key, true ); return '' === $v ? $fallback : $v; };
+		$t = array(); $x = array(); $same = true;
+		for ( $i = 1; $i <= 4; $i++ ) {
+			$t[ $i ] = $get( "init_{$i}_title", $set['titles'][ $i - 1 ] );
+			$x[ $i ] = $get( "init_{$i}_text", $set['texts'][ $i - 1 ] );
+			if ( hallel_en_norm( $t[ $i ] ) !== hallel_en_norm( $set['titles'][ $i - 1 ] ) ) { $same = false; }
+		}
+		if ( $same ) {
+			$order = array( 1 => array( 4, 2 ), 2 => array( 3, 1 ), 3 => array( 2, 3 ), 4 => array( 1, 4 ) );
+			foreach ( $order as $i => $from ) {
+				update_post_meta( $id, "_hallel_init_{$i}_title", $t[ $from[0] ] );
+				update_post_meta( $id, "_hallel_init_{$i}_text", $x[ $from[1] ] );
+			}
+		}
+		foreach ( array( 'trustees_sub' => $set['sub'], 'partner_5_alt' => $set['p5'] ) as $key => $pair ) {
+			$v = get_post_meta( $id, '_hallel_' . $key, true );
+			if ( '' !== $v && hallel_en_norm( $v ) === hallel_en_norm( $pair[0] ) ) { update_post_meta( $id, '_hallel_' . $key, $pair[1] ); }
+		}
+	}
+}
