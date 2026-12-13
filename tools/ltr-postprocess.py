@@ -88,7 +88,13 @@ def process_value(v):
 css = open(sys.argv[1], encoding='utf-8').read()
 def repl(m):
     return m.group(1) + process_value(m.group(2))
-css = re.sub(r'((?:-webkit-)?clip-path\s*:\s*)([^;}]+)', repl, css)
+# The HALEL wordmark is Latin, so its fill keeps sweeping left to right.
+NO_FLIP = ('story__wordmark-fill',)
+def rule(m):
+    if any(k in m.group(1) for k in NO_FLIP):
+        return m.group(0)
+    return m.group(1) + '{' + re.sub(r'((?:-webkit-)?clip-path\s*:\s*)([^;}]+)', repl, m.group(2)) + '}'
+css = re.sub(r'([^{}]+)\{([^{}]*)\}', rule, css)
 extra = open(sys.argv[2], encoding='utf-8').read()
 header = ('/* GENERATED FILE - do not edit. Mirrored copy of style.css for the English '
           '(left-to-right) pages. Rebuild with tools/build-ltr-css.sh after changing style.css. */\n')

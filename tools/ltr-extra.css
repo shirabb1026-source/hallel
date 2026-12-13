@@ -19,3 +19,4 @@
   .hero__content{right:auto;left:30cqw;width:40cqw;}
   .hero__sub{max-width:30cqw;margin-inline:auto;}
 }
+.about-hero__chair img{transform:scaleX(-1);}
