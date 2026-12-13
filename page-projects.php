@@ -66,7 +66,7 @@ get_header();
 	</section>
 
 	<section class="inner-closing">
-		<p><?php echo esc_html( hallel_t( 'יש לכם סיפור', 'Have a story' ) ); ?><br><span><?php echo esc_html( hallel_t( 'שרוצה לצאת לדרך?', 'ready to set out?' ) ); ?></span></p>
+		<p><?php echo esc_html( hallel_t( 'יש לכם סיפור', 'Have a story' ) ); ?><br><span><?php echo esc_html( hallel_t( 'שרוצה לצאת לדרך?', 'waiting to be told?' ) ); ?></span></p>
 		<a class="inner-button inner-button--outline" href="<?php echo esc_url( hallel_lang_url( home_url( '/contact/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'דברו איתנו', 'Talk to us' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a>
 	</section>
 </main>

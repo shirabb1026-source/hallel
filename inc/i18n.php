@@ -88,16 +88,16 @@ function hallel_en_defaults() {
 			'nav_home' => 'Home', 'nav_about' => 'About', 'nav_projects' => 'Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact',
 			'hero_title_1' => 'Creation. Zionism.', 'hero_title_2' => 'Meaning.',
 			'hero_text' => 'Cinema is how we tell who we are, where we come from and where we want to go.',
-			'hero_bold' => 'Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
+			'hero_bold' => 'The Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
 			'hero_tagline' => 'The future begins with the story we choose to tell.',
 			'story_title_1' => 'Cinema that tells', 'story_title_2' => 'the', 'story_title_accent' => 'Israeli story',
-			'story_lead' => 'Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.',
-			'story_text_1' => 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create from their own voice — free, bold, diverse work that stays true to them.',
-			'story_text_2' => 'Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.',
+			'story_lead' => 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.',
+			'story_text_1' => 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create in their own voice — free, bold and diverse work that stays true to who they are.',
+			'story_text_2' => 'The Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.',
 			'initiatives_title' => 'Initiatives and', 'initiatives_accent' => 'social action',
 			'initiatives_sub' => 'We work to give room to new voices, support creators and connect cinema, people and Israeli society.',
 			'init_1_title' => 'Film development and production',
-			'init_1_text' => 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always get a place.',
+			'init_1_text' => 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always find a place.',
 			'init_2_title' => 'Social initiatives and action',
 			'init_2_text' => 'Professional mentoring for young creators, practical tools and support throughout the creative process — from the first idea to the finished film.',
 			'init_3_title' => 'Community and cultural impact',
@@ -107,7 +107,7 @@ function hallel_en_defaults() {
 			'projects_title' => 'Our', 'projects_accent' => 'projects',
 			'projects_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
 			'partners_title' => 'Our', 'partners_accent' => 'partners', 'partners_sub' => 'Partners on the journey, in creation and in impact.',
-			'partner_1_alt' => 'Sha\'ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma\'ale', 'partner_5_alt' => 'Partner', 'partner_6_alt' => 'Sapir College',
+			'partner_1_alt' => 'Sha\'ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma\'aleh', 'partner_5_alt' => 'Partner', 'partner_6_alt' => 'Sapir College',
 			'trustees_title' => 'Board of', 'trustees_accent' => 'Trustees',
 			'trustees_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
 			'trustee_1_name' => 'Lorem Ipsum', 'trustee_1_role' => 'CEO of the association',
@@ -117,7 +117,7 @@ function hallel_en_defaults() {
 			'trustee_5_name' => 'Lorem Ipsum', 'trustee_5_role' => 'CEO of the association',
 			'ourstory_title' => 'The story', 'ourstory_title_2' => 'of the', 'ourstory_accent' => 'Hallel Foundation',
 			'ourstory_text_1' => 'Our story was born from the realization that the soundtrack of Israeli cinema had become too one-note over the years, leaving many voices and stories outside.',
-			'ourstory_text_2' => 'Hallel Foundation is here to throw the doors wide open, to give legitimacy to new voices and to bring the real mosaic of all of us to the screen.',
+			'ourstory_text_2' => 'The Hallel Foundation is here to throw the doors wide open, to give new voices legitimacy and to bring the true mosaic of who we all are to the screen.',
 			'ourstory_tagline' => 'Hallel Foundation. Israeli cinema, unapologetic.',
 			'form_title' => 'Submit your', 'form_title_accent' => 'application',
 			'form_name' => 'Name', 'form_phone' => 'Phone', 'form_email' => 'Email', 'form_message' => 'Message', 'form_submit' => 'Send',
@@ -127,9 +127,9 @@ function hallel_en_defaults() {
 		),
 		'about' => array(
 			'hero_1' => 'About us', 'hero_2' => 'Your story', 'hero_3' => 'deserves to be heard.',
-			'hero_4' => '<p>Some creators carry a true story, but at the start of the road it\'s hard to find it a place. Hallel Foundation was founded to help these stories reach the screen.</p>',
+			'hero_4' => '<p>Some creators carry a story that is truly theirs, but at the start of the road it\'s hard to find a place for it. The Hallel Foundation was founded to help these stories reach the screen.</p>',
 			'story_1' => 'Where did it all begin?', 'story_2' => 'There\'s room for more voices', 'story_3' => 'in our cinema.',
-			'story_text' => '<p>Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator\'s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to be there in the very first steps, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we\'re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
+			'story_text' => '<p>The Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator\'s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to be there in the very first steps, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we\'re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
 			'principles_1' => 'What matters to us along the way?', 'principles_2' => 'Trusting the creator.', 'principles_3' => 'Giving the story room.',
 			'principles_5' => 'A story with meaning',
 			'principles_6' => '<p>We believe in work that touches life here, provokes thought and leaves something behind even after the screen goes dark.</p>',
@@ -163,21 +163,98 @@ function hallel_en_defaults() {
 				'step_1_title' => 'Meeting and listening',
 				'step_1_text' => '<p>Each film will focus on one wounded soldier or a small group. The research will give room to the moment of injury, the personal and emotional experience, the rehabilitation process and the look ahead.</p>',
 				'step_2_title' => 'Filming and editing',
-				'step_2_text' => '<p>According to the proposal, students from the film school at Sapir College will lead the research, filming, editing and production, accompanied by the teaching staff and professionals. Each student or team will be responsible for one film, up to about 12 minutes long.</p>',
+				'step_2_text' => '<p>Under the proposed plan, students from the film school at Sapir College will lead the research, filming, editing and production, accompanied by the teaching staff and industry professionals. Each student or team will be responsible for one film of up to about 12 minutes.</p>',
 				'step_3_title' => 'Bringing the story to an audience',
 				'step_3_text' => '<p>The goal is to produce a series of quality films and make them accessible on a shared digital platform, with the option of screenings at festivals, educational institutions and media channels.</p>',
 			),
 			'livuy-prachei-yetzira' => array(
 				'hero_kicker' => 'Project 02 · Mentoring · Cinema · The next generation',
 				'hero_title_1' => 'Mentoring', 'hero_title_accent' => 'young creators.',
-				'hero_lead' => '<p>The program gives young creators who must make a final-project film professional mentoring from film students at film schools across the country.</p>',
+				'hero_lead' => '<p>The program pairs young creators who are required to make a final film project with film students from film schools across the country, who mentor them professionally.</p>',
 				'teaser_kicker' => 'Mentoring · Cinema · The next generation',
 				'teaser_lead' => 'Professional mentoring for young creators by film students.',
 				'teaser_link_text' => 'To the project',
 				'story1_label' => 'About the project', 'story1_title_1' => 'Mentoring the next generation', 'story1_title_accent' => 'of creators.',
-				'story1_text' => '<p>The project will take its first steps with students from 3 schools: Ma\'ale, Sapir and Torat HaChaim. The program aims to make the professional tools the students learn accessible to high-school students.</p><p>This way, students in film tracks can bring out their very best. In recognition of their mentoring, the students will receive a scholarship to support their creative work and tuition.</p>',
+				'story1_text' => '<p>The project will take its first steps with students from three schools: Ma\'aleh, Sapir and Torat HaChaim. The program aims to make the professional tools the film students are learning accessible to high-school students.</p><p>This way, high-school students in film tracks can bring out their very best. In return for their mentoring, the film students will receive a scholarship toward their creative work and tuition.</p>',
 			),
 		),
 	);
 	return $defaults;
 }
+
+/**
+ * One-time update of English copy that was already saved in the editor
+ * (saved values win over the built-in defaults). A saved value is changed
+ * only while it still equals the old wording, so manual edits are kept.
+ */
+function hallel_en_copy_changes() {
+	return array(
+		array( 'content', 'hero_bold', 'Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.', 'The Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.', false ),
+		array( 'content', 'story_lead', 'Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.', 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.', false ),
+		array( 'content', 'story_text_1', 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create from their own voice — free, bold, diverse work that stays true to them.', 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create in their own voice — free, bold and diverse work that stays true to who they are.', false ),
+		array( 'content', 'story_text_2', 'Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.', 'The Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.', false ),
+		array( 'content', 'init_1_text', 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always get a place.', 'Building connections between creators, communities and different groups in society, and encouraging dialogue that brings forward voices and stories that don\'t always find a place.', false ),
+		array( 'content', 'partner_4_alt', 'Ma\'ale', 'Ma\'aleh', false ),
+		array( 'content', 'ourstory_text_2', 'Hallel Foundation is here to throw the doors wide open, to give legitimacy to new voices and to bring the real mosaic of all of us to the screen.', 'The Hallel Foundation is here to throw the doors wide open, to give new voices legitimacy and to bring the true mosaic of who we all are to the screen.', false ),
+		array( 'about', 'hero_4', '<p>Some creators carry a true story, but at the start of the road it\'s hard to find it a place. Hallel Foundation was founded to help these stories reach the screen.</p>', '<p>Some creators carry a story that is truly theirs, but at the start of the road it\'s hard to find a place for it. The Hallel Foundation was founded to help these stories reach the screen.</p>', false ),
+		array( 'about', 'story_text', '<p>Hallel Foundation was born out of', '<p>The Hallel Foundation was born out of', true ),
+		array( 'project:kamim-mehadash', 'step_2_text', '<p>According to the proposal, students from the film school at Sapir College will lead the research, filming, editing and production, accompanied by the teaching staff and professionals. Each student or team will be responsible for one film, up to about 12 minutes long.</p>', '<p>Under the proposed plan, students from the film school at Sapir College will lead the research, filming, editing and production, accompanied by the teaching staff and industry professionals. Each student or team will be responsible for one film of up to about 12 minutes.</p>', false ),
+		array( 'project:livuy-prachei-yetzira', 'hero_lead', '<p>The program gives young creators who must make a final-project film professional mentoring from film students at film schools across the country.</p>', '<p>The program pairs young creators who are required to make a final film project with film students from film schools across the country, who mentor them professionally.</p>', false ),
+		array( 'project:livuy-prachei-yetzira', 'story1_text', '<p>The project will take its first steps with students from 3 schools: Ma\'ale, Sapir and Torat HaChaim. The program aims to make the professional tools the students learn accessible to high-school students.</p><p>This way, students in film tracks can bring out their very best. In recognition of their mentoring, the students will receive a scholarship to support their creative work and tuition.</p>', '<p>The project will take its first steps with students from three schools: Ma\'aleh, Sapir and Torat HaChaim. The program aims to make the professional tools the film students are learning accessible to high-school students.</p><p>This way, high-school students in film tracks can bring out their very best. In return for their mentoring, the film students will receive a scholarship toward their creative work and tuition.</p>', false ),
+	);
+}
+function hallel_en_norm( $v ) {
+	return trim( preg_replace( '/\s+/u', ' ', str_replace( array( "\u{2019}", '&#8217;', '&#039;' ), "'", (string) $v ) ) );
+}
+function hallel_en_apply_change( $value, $old, $new, $partial ) {
+	if ( ! is_string( $value ) || '' === $value ) { return $value; }
+	$nv = hallel_en_norm( $value ); $no = hallel_en_norm( $old );
+	if ( $partial ) { return false !== strpos( $nv, $no ) ? str_replace( $no, hallel_en_norm( $new ), $nv ) : $value; }
+	return $nv === $no ? $new : $value;
+}
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_en_copy_rev', 0 ) >= 2 || ! function_exists( 'pll_get_post' ) ) { return; }
+	$changes = hallel_en_copy_changes();
+	// Home page (one meta field per key).
+	$home = (int) get_option( 'page_on_front' );
+	$home_en = $home ? (int) pll_get_post( $home, 'en' ) : 0;
+	// About page (array in _hallel_about_content).
+	$about = get_page_by_path( 'about' );
+	$about_en = $about ? (int) pll_get_post( $about->ID, 'en' ) : 0;
+	$about_vals = $about_en ? get_post_meta( $about_en, '_hallel_about_content', true ) : null;
+	$project_vals = array();
+	foreach ( $changes as $c ) {
+		list( $group, $key, $old, $new, $partial ) = $c;
+		if ( 'content' === $group && $home_en ) {
+			$v = get_post_meta( $home_en, '_hallel_' . $key, true );
+			$n = hallel_en_apply_change( $v, $old, $new, $partial );
+			if ( $n !== $v ) { update_post_meta( $home_en, '_hallel_' . $key, $n ); }
+		} elseif ( 'about' === $group && is_array( $about_vals ) && isset( $about_vals[ $key ] ) ) {
+			$about_vals[ $key ] = hallel_en_apply_change( $about_vals[ $key ], $old, $new, $partial );
+		} elseif ( 0 === strpos( $group, 'project:' ) ) {
+			$src = get_page_by_path( substr( $group, 8 ), OBJECT, 'hallel_project' );
+			$en = $src ? (int) pll_get_post( $src->ID, 'en' ) : 0;
+			if ( ! $en ) { continue; }
+			if ( ! isset( $project_vals[ $en ] ) ) { $project_vals[ $en ] = get_post_meta( $en, '_hallel_project_content', true ); }
+			if ( is_array( $project_vals[ $en ] ) && isset( $project_vals[ $en ][ $key ] ) ) {
+				$project_vals[ $en ][ $key ] = hallel_en_apply_change( $project_vals[ $en ][ $key ], $old, $new, $partial );
+			}
+		}
+	}
+	if ( is_array( $about_vals ) ) { update_post_meta( $about_en, '_hallel_about_content', $about_vals ); }
+	foreach ( $project_vals as $id => $vals ) { if ( is_array( $vals ) ) { update_post_meta( $id, '_hallel_project_content', $vals ); } }
+	update_option( 'hallel_en_copy_rev', 2 );
+} );
+
+/**
+ * The display font has no curly apostrophe, and WordPress turns ' into one
+ * automatically, which leaves a gap in headings ("WHAT’ S"). Use a straight
+ * apostrophe in titles and in headings inside post content.
+ */
+function hallel_straight_apostrophes( $html ) {
+	return str_replace( array( '&#8217;', "\u{2019}" ), "'", (string) $html );
+}
+add_filter( 'the_title', 'hallel_straight_apostrophes', 20 );
+add_filter( 'the_content', function ( $html ) {
+	return preg_replace_callback( '#<h[1-6][^>]*>.*?</h[1-6]>#is', function ( $m ) { return hallel_straight_apostrophes( $m[0] ); }, $html );
+}, 20 );
