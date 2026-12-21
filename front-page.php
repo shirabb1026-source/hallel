@@ -194,7 +194,7 @@ get_header();
 						<?php if ( $hallel_lead ) : ?><strong><?php echo esc_html( $hallel_lead ); ?></strong><?php endif; ?>
 						<span class="project-card__description"><?php echo esc_html( get_the_excerpt() ); ?></span>
 					</p>
-					<a href="<?php the_permalink(); ?>" class="project-card__link"><?php echo esc_html( $hallel_link_text ? $hallel_link_text : hallel_t( 'לפרויקט', 'To the project' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a>
+					<a href="<?php the_permalink(); ?>" class="project-card__link"><?php echo esc_html( $hallel_link_text ? $hallel_link_text : hallel_t( 'לפרויקט', 'Explore the project' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a>
 				</div>
 			</div>
 
@@ -238,8 +238,9 @@ get_header();
 	     Board of trustees / testimonials ("חבר נאמנים"). The Figma
 	     design itself uses Lorem Ipsum placeholder names/titles and
 	     stock photos for all 5 cards - this is NOT final content.
-	     Kept as-is until real names, titles and photos are supplied.
+	     Hidden until real names replace the placeholders (hallel_trustees_ready).
 	     ============================================================ -->
+	<?php if ( hallel_trustees_ready() ) : ?>
 	<section class="testimonials" id="trustees">
 		<div class="testimonials__stage">
 
@@ -264,6 +265,7 @@ get_header();
 
 		</div>
 	</section>
+	<?php endif; ?>
 
 	<!-- Our story -->
 	<section class="ourstory" id="our-story">

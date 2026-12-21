@@ -87,11 +87,11 @@ function hallel_en_defaults() {
 			'header_cta_text' => 'Donate',
 			'nav_home' => 'Home', 'nav_about' => 'About', 'nav_projects' => 'Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact',
 			'hero_title_1' => 'Creation. Zionism.', 'hero_title_2' => 'Meaning.',
-			'hero_text' => 'Cinema is how we tell who we are, where we come from and where we want to go.',
+			'hero_text' => 'Through film, we tell the stories of who we are, where we come from, and where we hope to go.',
 			'hero_bold' => 'The Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
 			'hero_tagline' => 'The future begins with the story we choose to tell.',
 			'story_title_1' => 'Cinema that tells', 'story_title_2' => 'the', 'story_title_accent' => 'Israeli story',
-			'story_lead' => 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.',
+			'story_lead' => 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven films that tell Israel\'s story from a wide range of perspectives.',
 			'story_text_1' => 'We believe creative work is not only a means of personal expression, but a force that sparks dialogue, shapes culture and influences our identity and our future. That is why we work to give creators space, tools and the courage to create in their own voice — free, bold and diverse work that stays true to who they are.',
 			'story_text_2' => 'The Hallel Foundation seeks to widen the circle of voices heard in Israeli cinema, and to make room for stories, perspectives and creators who don\'t always find their place in the mainstream conversation.',
 			'initiatives_title' => 'Initiatives and', 'initiatives_accent' => 'social action',
@@ -127,9 +127,9 @@ function hallel_en_defaults() {
 		),
 		'about' => array(
 			'hero_1' => 'About us', 'hero_2' => 'Your story', 'hero_3' => 'deserves to be heard.',
-			'hero_4' => '<p>Some creators carry a story that is truly theirs, but at the start of the road it\'s hard to find a place for it. The Hallel Foundation was founded to help these stories reach the screen.</p>',
+			'hero_4' => '<p>Some filmmakers carry a story that is truly theirs, but early in their careers it\'s hard to find a place for it. The Hallel Foundation was founded to help these stories reach the screen.</p>',
 			'story_1' => 'Where did it all begin?', 'story_2' => 'There\'s room for more voices', 'story_3' => 'in our cinema.',
-			'story_text' => '<p>The Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator\'s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to be there in the very first steps, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we\'re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
+			'story_text' => '<p>The Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator\'s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to support filmmakers from the start, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we\'re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
 			'principles_1' => 'What matters to us along the way?', 'principles_2' => 'Trusting the creator.', 'principles_3' => 'Giving the story room.',
 			'principles_5' => 'A story with meaning',
 			'principles_6' => '<p>We believe in work that touches life here, provokes thought and leaves something behind even after the screen goes dark.</p>',
@@ -137,19 +137,19 @@ function hallel_en_defaults() {
 			'principles_9' => '<p>The foundation has no agenda it wants to impose on a film. It matters to us that the work stays true to the person who makes it, even when it is uncomfortable or unexpected.</p>',
 			'principles_11' => 'Room for those who haven\'t been heard',
 			'principles_12' => '<p>Over the years, only some voices were heard in cinema. We want to widen the circle and make real room for a different point of view.</p>',
-			'timeline_1' => 'After October 7', 'timeline_2' => 'More than ever,', 'timeline_3' => 'we need to listen to another voice too.',
+			'timeline_1' => 'After October 7, 2023', 'timeline_2' => 'More than ever,', 'timeline_3' => 'we need to hear different voices.',
 			'timeline_text' => '<p>Since October 7, the question of which voices we hear — and which we don\'t — has become more urgent for us. We saw how important it is to make room for questions, for different perspectives and for stories that don\'t follow the beaten path.</p><p>It isn\'t always easy to hear a voice that challenges what is familiar to us. But that is exactly where a real conversation can begin. We want to give creators the confidence to bring their story as they see it — honestly, without apology.</p>',
 		),
 		'project' => array(
 			'kamim-mehadash' => array(
 				'hero_kicker' => 'Project 01 · Processing, creation and rehabilitation',
-				'hero_title_1' => 'Rising', 'hero_title_accent' => 'again.',
+				'hero_title_1' => 'Rising', 'hero_title_accent' => 'Again.',
 				'hero_lead' => '<p>Stories of injury, rehabilitation and hope from the heroes of the war — in their own voices.</p>',
 				'teaser_kicker' => 'Processing · Creation · Rehabilitation',
 				'teaser_lead' => 'When the camera becomes a tool for processing, creation and rehabilitation.',
-				'teaser_link_text' => 'To the project',
+				'teaser_link_text' => 'Explore the project',
 				'story1_label' => 'About the project', 'story1_title_1' => 'Behind every injury', 'story1_title_accent' => 'there is a person and a story.',
-				'story1_text' => '<p>The “Swords of Iron” war left many wounded in body and soul. Behind every injury there is a person, a family and a path of coping and rehabilitation — a path worth listening to and giving room.</p><p>“Rising Again” is a project documenting the personal stories of soldiers wounded in the war. Through a series of short films, participants will be able to tell about their injury, about the lives that changed and about the hope that accompanies them on the road ahead.</p><p>Alongside the documentation, the project seeks to explore, together with participants and professional mentors, how far the camera and editing tools can support a process of emotional processing and rehabilitation.</p>',
+				'story1_text' => '<p>The “Swords of Iron” war left many wounded in body and soul. Behind every injury there is a person, a family and the challenges of recovery and rehabilitation — a story worth listening to and giving room.</p><p>“Rising Again” is a project documenting the personal stories of soldiers wounded in the war. Through a series of short films, participants will be able to tell about their injury, about the lives that changed and about the hope that accompanies them on the road ahead.</p><p>The project explores how filmmaking can help participants process their experiences and support their recovery.</p>',
 				'goals_kicker' => 'Why we do it', 'goals_title_1' => 'Giving the story room.', 'goals_title_accent' => 'And keeping it for tomorrow.',
 				'goal_1_title' => 'Listening to the personal voice',
 				'goal_1_text' => '<p>Giving the wounded a stage to tell, in their own way and words, what they went through, and raising awareness of the challenges they face in rehabilitation.</p>',
@@ -170,10 +170,10 @@ function hallel_en_defaults() {
 			'livuy-prachei-yetzira' => array(
 				'hero_kicker' => 'Project 02 · Mentoring · Cinema · The next generation',
 				'hero_title_1' => 'Mentoring', 'hero_title_accent' => 'young creators.',
-				'hero_lead' => '<p>The program pairs young creators who are required to make a final film project with film students from film schools across the country, who mentor them professionally.</p>',
+				'hero_lead' => '<p>The program pairs high school students in film programs with film school students who mentor them as they develop and produce their final films.</p>',
 				'teaser_kicker' => 'Mentoring · Cinema · The next generation',
 				'teaser_lead' => 'Professional mentoring for young creators by film students.',
-				'teaser_link_text' => 'To the project',
+				'teaser_link_text' => 'Explore the project',
 				'story1_label' => 'About the project', 'story1_title_1' => 'Mentoring the next generation', 'story1_title_accent' => 'of creators.',
 				'story1_text' => '<p>The project will take its first steps with students from three schools: Ma\'aleh, Sapir and Torat HaChaim. The program aims to make the professional tools the film students are learning accessible to high-school students.</p><p>This way, high-school students in film tracks can bring out their very best. In return for their mentoring, the film students will receive a scholarship toward their creative work and tuition.</p>',
 			),
@@ -300,4 +300,72 @@ function hallel_copy_rev3( $home_he, $home_en ) {
 			if ( '' !== $v && hallel_en_norm( $v ) === hallel_en_norm( $pair[0] ) ) { update_post_meta( $id, '_hallel_' . $key, $pair[1] ); }
 		}
 	}
+}
+
+/**
+ * Client review (Dec 2026): English copy changes for saved values.
+ * Works on plain-text and HTML values alike and keeps paragraph breaks.
+ */
+function hallel_copy_rev4_changes() {
+	return array(
+		array( 'content', 'hero_text', 'Cinema is how we tell who we are, where we come from and where we want to go.', 'Through film, we tell the stories of who we are, where we come from, and where we hope to go.', false ),
+		array( 'content', 'story_lead', 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven cinema that tells the Israeli story in all its shades.', 'The Hallel Foundation was founded with one goal: to encourage and advance meaningful, value-driven films that tell Israel\'s story from a wide range of perspectives.', false ),
+		array( 'about', 'hero_4', 'Some creators carry a story that is truly theirs, but at the start of the road it\'s hard to find a place for it.', 'Some filmmakers carry a story that is truly theirs, but early in their careers it\'s hard to find a place for it.', true ),
+		array( 'about', 'story_text', 'That is why it matters to us to be there in the very first steps, when a new voice is still searching for its place.', 'That is why it matters to us to support filmmakers from the start, when a new voice is still searching for its place.', true ),
+		array( 'about', 'timeline_1', 'After October 7', 'After October 7, 2023', false ),
+		array( 'about', 'timeline_3', 'we need to listen to another voice too.', 'we need to hear different voices.', false ),
+		array( 'project:kamim-mehadash', 'hero_title_accent', 'again.', 'Again.', false ),
+		array( 'project:kamim-mehadash', 'story1_text', 'Behind every injury there is a person, a family and a path of coping and rehabilitation — a path worth listening to and giving room.', 'Behind every injury there is a person, a family and the challenges of recovery and rehabilitation — a story worth listening to and giving room.', true ),
+		array( 'project:kamim-mehadash', 'story1_text', 'Alongside the documentation, the project seeks to explore, together with participants and professional mentors, how far the camera and editing tools can support a process of emotional processing and rehabilitation.', 'The project explores how filmmaking can help participants process their experiences and support their recovery.', true ),
+		array( 'project:kamim-mehadash', 'teaser_link_text', 'To the project', 'Explore the project', false ),
+		array( 'project:livuy-prachei-yetzira', 'hero_lead', 'The program pairs young creators who are required to make a final film project with film students from film schools across the country, who mentor them professionally.', 'The program pairs high school students in film programs with film school students who mentor them as they develop and produce their final films.', true ),
+		array( 'project:livuy-prachei-yetzira', 'teaser_link_text', 'To the project', 'Explore the project', false ),
+	);
+}
+function hallel_rev4_apply( $value, $old, $new, $partial ) {
+	if ( ! is_string( $value ) || '' === $value ) { return $value; }
+	$fix = str_replace( array( "\u{2019}", '&#8217;', '&#039;' ), "'", $value );
+	if ( $partial ) { return false !== strpos( $fix, $old ) ? str_replace( $old, $new, $fix ) : $value; }
+	$bare = trim( wp_strip_all_tags( $fix ) );
+	if ( $bare === $old ) { return false !== strpos( $fix, '<p>' ) ? '<p>' . $new . '</p>' : $new; }
+	return $value;
+}
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_copy_rev4', 0 ) >= 1 || ! function_exists( 'pll_get_post' ) ) { return; }
+	$home = (int) get_option( 'page_on_front' );
+	$home_en = $home ? (int) pll_get_post( $home, 'en' ) : 0;
+	$about = get_page_by_path( 'about' );
+	$about_en = $about ? (int) pll_get_post( $about->ID, 'en' ) : 0;
+	$about_vals = $about_en ? get_post_meta( $about_en, '_hallel_about_content', true ) : null;
+	$project_vals = array();
+	foreach ( hallel_copy_rev4_changes() as $c ) {
+		list( $group, $key, $old, $new, $partial ) = $c;
+		if ( 'content' === $group && $home_en ) {
+			$v = get_post_meta( $home_en, '_hallel_' . $key, true );
+			$n = hallel_rev4_apply( $v, $old, $new, $partial );
+			if ( $n !== $v ) { update_post_meta( $home_en, '_hallel_' . $key, $n ); }
+		} elseif ( 'about' === $group && is_array( $about_vals ) && isset( $about_vals[ $key ] ) ) {
+			$about_vals[ $key ] = hallel_rev4_apply( $about_vals[ $key ], $old, $new, $partial );
+		} elseif ( 0 === strpos( $group, 'project:' ) ) {
+			$src = get_page_by_path( substr( $group, 8 ), OBJECT, 'hallel_project' );
+			$en = $src ? (int) pll_get_post( $src->ID, 'en' ) : 0;
+			if ( ! $en ) { continue; }
+			if ( ! isset( $project_vals[ $en ] ) ) { $project_vals[ $en ] = get_post_meta( $en, '_hallel_project_content', true ); }
+			if ( is_array( $project_vals[ $en ] ) && isset( $project_vals[ $en ][ $key ] ) ) {
+				$project_vals[ $en ][ $key ] = hallel_rev4_apply( $project_vals[ $en ][ $key ], $old, $new, $partial );
+			}
+		}
+	}
+	if ( is_array( $about_vals ) ) { update_post_meta( $about_en, '_hallel_about_content', $about_vals ); }
+	foreach ( $project_vals as $id => $vals ) { if ( is_array( $vals ) ) { update_post_meta( $id, '_hallel_project_content', $vals ); } }
+	update_option( 'hallel_copy_rev4', 1 );
+} );
+
+/** The board of trustees shows only once real names replace the placeholders. */
+function hallel_trustees_ready() {
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$name = trim( (string) hallel_content_value( 'trustee_' . $i . '_name' ) );
+		if ( '' !== $name && ! preg_match( '/lorem\s*ipsum|לורם\s*איפסום/iu', $name ) ) { return true; }
+	}
+	return false;
 }

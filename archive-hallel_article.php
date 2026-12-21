@@ -7,7 +7,7 @@
  <section class="articles-list">
   <div class="articles-grid">
   <?php while(have_posts()): the_post(); ?>
-   <article class="article-card"><a href="<?php the_permalink(); ?>" class="article-card__image" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url(hallel_article_image()); ?>" alt="" loading="lazy"><span class="article-corners"></span></a><div class="article-card__copy"><time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('d.m.Y')); ?></time><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html(get_the_excerpt()); ?></p><a class="article-read inner-button" href="<?php the_permalink(); ?>"><?php echo esc_html( hallel_t( 'לקריאת המאמר', 'Read the article' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a></div></article>
+   <article class="article-card"><a href="<?php the_permalink(); ?>" class="article-card__image" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url(hallel_article_image()); ?>" alt="" loading="lazy"><span class="article-corners"></span></a><div class="article-card__copy"><time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date( hallel_t( 'd.m.Y', 'F j, Y' ) )); ?></time><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html(get_the_excerpt()); ?></p><a class="article-read inner-button" href="<?php the_permalink(); ?>"><?php echo esc_html( hallel_t( 'לקריאת המאמר', 'Read the article' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a></div></article>
   <?php endwhile; ?>
   </div>
   <?php the_posts_pagination(array('prev_text'=>hallel_t('הקודם','Previous'),'next_text'=>hallel_t('הבא','Next'))); ?>

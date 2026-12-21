@@ -3,8 +3,10 @@
 		<div class="site-footer__stage">
 
 			<p class="site-footer__legal">
-				<a href="<?php echo esc_url( hallel_content_url( 'footer_accessibility_url' ) ); ?>"><?php echo esc_html( hallel_content_value( 'footer_accessibility' ) ); ?></a>
-				<a href="<?php echo esc_url( hallel_content_url( 'footer_privacy_url' ) ); ?>"><?php echo esc_html( hallel_content_value( 'footer_privacy' ) ); ?></a>
+				<?php // A legal link shows only once it points to a real page (not "#"). ?>
+				<?php foreach ( array( 'footer_accessibility', 'footer_privacy' ) as $hallel_legal ) : $hallel_legal_url = trim( (string) hallel_content_value( $hallel_legal . '_url' ) ); if ( '' === $hallel_legal_url || '#' === $hallel_legal_url ) { continue; } ?>
+				<a href="<?php echo esc_url( hallel_content_url( $hallel_legal . '_url' ) ); ?>"><?php echo esc_html( hallel_content_value( $hallel_legal ) ); ?></a>
+				<?php endforeach; ?>
 			</p>
 
 			<div class="site-footer__center">

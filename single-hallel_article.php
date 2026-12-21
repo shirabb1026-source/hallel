@@ -1,7 +1,7 @@
 <?php get_header(); while(have_posts()): the_post(); ?>
 <main class="inner-page article-page">
  <section class="article-hero site-banner-diagonal">
-  <div class="article-hero__copy"><p class="inner-kicker"><?php echo esc_html( hallel_t( 'מאמרים · קרן הלל', 'Articles · Hallel Foundation' ) ); ?></p><h1><?php the_title(); ?></h1><time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('d.m.Y')); ?></time></div>
+  <div class="article-hero__copy"><p class="inner-kicker"><?php echo esc_html( hallel_t( 'מאמרים · קרן הלל', 'Articles · Hallel Foundation' ) ); ?></p><h1><?php the_title(); ?></h1><time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date( hallel_t( 'd.m.Y', 'F j, Y' ) )); ?></time></div>
  </section>
  <div class="site-banner-filmstrip" aria-hidden="true"></div>
  <article class="article-reading"><div class="article-opening"><figure><img src="<?php echo esc_url(hallel_article_image()); ?>" alt="<?php echo esc_attr(get_post_meta(get_post_thumbnail_id(),'_wp_attachment_image_alt',true)); ?>"></figure><p class="article-opening__lead"><?php echo esc_html(get_the_excerpt()); ?></p></div><div class="article-content"><?php the_content(); ?></div><a class="article-read inner-button" href="<?php echo esc_url(get_post_type_archive_link('hallel_article')); ?>"><?php echo esc_html( hallel_t( 'חזרה לכל המאמרים', 'Back to all articles' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></a></article>
