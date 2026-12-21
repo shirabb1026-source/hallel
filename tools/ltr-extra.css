@@ -22,3 +22,16 @@
 .about-hero__chair img{transform:scaleX(-1);}
 .story__photo--right img{transform:scaleX(-1);}
 .story__photo--center img{transform:scaleX(-1);}
+/* English story copy is longer: lift it a little and keep the chair clear of the text. */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .story__accent{top:31%;}
+  .story__heading{top:37.5%;}
+  .story__text{top:48.5%;}
+  .story__photo--center{width:31vw;}
+}
+@media (max-width:900px) and (max-height:740px) and (prefers-reduced-motion:no-preference){
+  .story__accent{top:30%;}
+  .story__heading{top:36%;}
+  .story__text{top:46.5%;}
+  .story__photo--center{width:24vw;}
+}
