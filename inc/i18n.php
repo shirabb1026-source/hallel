@@ -369,3 +369,37 @@ function hallel_trustees_ready() {
 	}
 	return false;
 }
+
+/**
+ * Footer legal links: a link entered in the editor wins; otherwise the
+ * accessibility statement / privacy policy page in the current language.
+ */
+function hallel_legal_url( $key ) {
+	$value = trim( (string) hallel_content_value( $key . '_url' ) );
+	if ( '' !== $value && '#' !== $value ) { return hallel_content_url( $key . '_url' ); }
+	$slugs = array( 'footer_accessibility' => 'accessibility', 'footer_privacy' => 'privacy' );
+	if ( empty( $slugs[ $key ] ) ) { return ''; }
+	$page = get_page_by_path( $slugs[ $key ] );
+	if ( ! $page || 'publish' !== $page->post_status ) { return ''; }
+	$id = (int) $page->ID;
+	if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) && hallel_is_en() ) {
+		$id = (int) pll_get_post( $id, pll_current_language() );
+		if ( ! $id || 'publish' !== get_post_status( $id ) ) { return ''; }
+	}
+	return get_permalink( $id );
+}
+
+/** One time: mark the English legal pages as English and link them to the Hebrew ones. */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_legal_pages_rev', 0 ) >= 1 || ! function_exists( 'pll_set_post_language' ) || ! function_exists( 'pll_save_post_translations' ) ) { return; }
+	foreach ( array( 'accessibility' => 'accessibility-statement', 'privacy' => 'our-privacy-policy' ) as $he_slug => $en_slug ) {
+		$he = get_page_by_path( $he_slug );
+		$en = get_page_by_path( $en_slug );
+		if ( ! $he || ! $en ) { return; }
+		$default = function_exists( 'pll_default_language' ) ? pll_default_language() : 'he';
+		pll_set_post_language( $he->ID, $default );
+		pll_set_post_language( $en->ID, 'en' );
+		pll_save_post_translations( array( $default => (int) $he->ID, 'en' => (int) $en->ID ) );
+	}
+	update_option( 'hallel_legal_pages_rev', 1 );
+} );

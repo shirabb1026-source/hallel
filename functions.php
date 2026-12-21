@@ -59,6 +59,10 @@ function hallel_body_classes( $classes ) {
 	if ( is_page( array( 'projects', 'kamim-mehadash', 'contact' ) ) || is_page_template( array( 'page-projects.php', 'page-contact.php' ) ) || is_post_type_archive('hallel_article') || is_singular('hallel_article') || is_singular('hallel_project') || is_post_type_archive('hallel_project') ) {
 		$classes[] = 'hallel-inner-page';
 	}
+	// Plain text pages (page.php) share the inner-page header styling.
+	if ( is_page() && ! is_front_page() && isset( $GLOBALS['template'] ) && 'page.php' === basename( (string) $GLOBALS['template'] ) ) {
+		$classes[] = 'hallel-inner-page';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'hallel_body_classes' );

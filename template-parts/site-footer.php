@@ -4,8 +4,8 @@
 
 			<p class="site-footer__legal">
 				<?php // A legal link shows only once it points to a real page (not "#"). ?>
-				<?php foreach ( array( 'footer_accessibility', 'footer_privacy' ) as $hallel_legal ) : $hallel_legal_url = trim( (string) hallel_content_value( $hallel_legal . '_url' ) ); if ( '' === $hallel_legal_url || '#' === $hallel_legal_url ) { continue; } ?>
-				<a href="<?php echo esc_url( hallel_content_url( $hallel_legal . '_url' ) ); ?>"><?php echo esc_html( hallel_content_value( $hallel_legal ) ); ?></a>
+				<?php foreach ( array( 'footer_accessibility', 'footer_privacy' ) as $hallel_legal ) : $hallel_legal_url = hallel_legal_url( $hallel_legal ); if ( '' === $hallel_legal_url ) { continue; } ?>
+				<a href="<?php echo esc_url( $hallel_legal_url ); ?>"><?php echo esc_html( hallel_content_value( $hallel_legal ) ); ?></a>
 				<?php endforeach; ?>
 			</p>
 
