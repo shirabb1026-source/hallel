@@ -3,7 +3,7 @@ Theme Name: Hallel
 Theme URI: https://hallel.local
 Author: Keren Hallel
 Description: ערכת עיצוב מותאמת אישית לקרן הלל, בהשראת מסמך העיצוב ב-Figma.
-Version: 0.6.9
+Version: 0.6.10
 Text Domain: hallel
 GitHub Theme URI: shirabb1026-source/hallel
 Primary Branch: main
@@ -2897,3 +2897,6 @@ body.hallel-inner-page .inner-closing>p{
 .legal-page .article-content li{margin:.45em 0;}
 .legal-page .article-content a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:900px){.legal-page .article-hero{min-height:420px;}}
+.legal-page .article-content p{margin:0 0 1em;}
+.legal-page .article-content ul{list-style:disc;}
+.legal-page .article-content li::marker{color:var(--cyan);}
