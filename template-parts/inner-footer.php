@@ -5,5 +5,5 @@
 		<a href="<?php echo esc_url( hallel_lang_url( home_url( '/projects/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'פרויקטים', 'Our Projects' ) ); ?></a>
 		<a href="<?php echo esc_url( hallel_lang_url( home_url( '/contact/' ) ) ); ?>"><?php echo esc_html( hallel_t( 'צור קשר', 'Contact Us' ) ); ?></a>
 	</nav>
-	<p><?php echo esc_html( hallel_t( 'יצירה · ציונות · משמעות', 'Creation · Zionism · Meaning' ) ); ?></p>
+	<p><?php echo esc_html( hallel_t( 'יצירה · ציונות · משמעות', 'Creativity · Zionism · Meaning' ) ); ?></p>
 </footer>

@@ -86,7 +86,7 @@ function hallel_en_defaults() {
 		'content' => array(
 			'header_cta_text' => 'Donate',
 			'nav_home' => 'Home', 'nav_about' => 'About Us', 'nav_projects' => 'Our Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact Us',
-			'hero_title_1' => 'Creation. Zionism.', 'hero_title_2' => 'Meaning.',
+			'hero_title_1' => 'Creativity. Zionism.', 'hero_title_2' => 'Meaning.',
 			'hero_text' => 'Through film, we tell the stories of who we are, where we come from, and where we hope to go.',
 			'hero_bold' => 'The Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
 			'hero_tagline' => 'The future begins with the story we choose to tell.',
@@ -425,5 +425,16 @@ add_action( 'admin_init', function () {
 		}
 	}
 	update_option( 'hallel_copy_rev5', 1 );
+} );
+
+/** One time: the client's slogan, "Creativity. Zionism. Meaning.", in saved English home copy. */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_copy_rev6', 0 ) >= 1 ) { return; }
+	$home = (int) get_option( 'page_on_front' );
+	$home_en = ( $home && function_exists( 'pll_get_post' ) ) ? (int) pll_get_post( $home, 'en' ) : 0;
+	if ( $home_en && 'Creation. Zionism.' === trim( (string) get_post_meta( $home_en, '_hallel_hero_title_1', true ) ) ) {
+		update_post_meta( $home_en, '_hallel_hero_title_1', 'Creativity. Zionism.' );
+	}
+	update_option( 'hallel_copy_rev6', 1 );
 } );
 
