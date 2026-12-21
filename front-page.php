@@ -146,7 +146,7 @@ get_header();
 		</div>
 	</section>
 
-	<section class="projects" id="projects" aria-label="<?php echo esc_attr( hallel_t( 'פרויקטים', 'Projects' ) ); ?>">
+	<section class="projects" id="projects" aria-label="<?php echo esc_attr( hallel_t( 'פרויקטים', 'Our Projects' ) ); ?>">
 		<div class="projects__stage">
 			<div class="projects__heading">
 				<h2><?php echo esc_html( hallel_content_value( 'projects_title' ) ); ?> <span><?php echo esc_html( hallel_content_value( 'projects_accent' ) ); ?></span></h2>

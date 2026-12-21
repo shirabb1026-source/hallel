@@ -85,7 +85,7 @@ function hallel_en_defaults() {
 	$defaults = array(
 		'content' => array(
 			'header_cta_text' => 'Donate',
-			'nav_home' => 'Home', 'nav_about' => 'About', 'nav_projects' => 'Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact',
+			'nav_home' => 'Home', 'nav_about' => 'About Us', 'nav_projects' => 'Our Projects', 'nav_partners' => 'Partners', 'nav_contact' => 'Contact Us',
 			'hero_title_1' => 'Creation. Zionism.', 'hero_title_2' => 'Meaning.',
 			'hero_text' => 'Through film, we tell the stories of who we are, where we come from, and where we hope to go.',
 			'hero_bold' => 'The Hallel Foundation gives creators the space, the tools and the courage to turn their story into cinema.',
@@ -126,7 +126,7 @@ function hallel_en_defaults() {
 			'footer_accessibility' => 'Accessibility statement', 'footer_privacy' => 'Privacy policy',
 		),
 		'about' => array(
-			'hero_1' => 'About us', 'hero_2' => 'Your story', 'hero_3' => 'deserves to be heard.',
+			'hero_1' => 'About Us', 'hero_2' => 'Your story', 'hero_3' => 'deserves to be heard.',
 			'hero_4' => '<p>Some filmmakers carry a story that is truly theirs, but early in their careers it\'s hard to find a place for it. The Hallel Foundation was founded to help these stories reach the screen.</p>',
 			'story_1' => 'Where did it all begin?', 'story_2' => 'There\'s room for more voices', 'story_3' => 'in our cinema.',
 			'story_text' => '<p>The Hallel Foundation was born out of a love for cinema and a belief that a film can touch our lives here — what matters to us, what challenges us and the way we understand ourselves as a society.</p><p>A film is a creator\'s personal voice, and at the same time part of the Israeli story we all share. That is why it matters to us to support filmmakers from the start, when a new voice is still searching for its place.</p><p>We want creators to feel that someone believes in them, even when their story is different from what we\'re used to seeing — so they can create from what truly matters to them, and let that story reach an audience.</p>',
@@ -403,3 +403,27 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'hallel_legal_pages_rev', 1 );
 } );
+
+/** One time: page names as in the client's English review (About Us, Our Projects, Contact Us). */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_copy_rev5', 0 ) >= 1 ) { return; }
+	$options = get_option( 'hallel_content', array() );
+	if ( is_array( $options ) ) {
+		$changed = false;
+		foreach ( array( 'nav_about_en' => array( 'About', 'About Us' ), 'nav_projects_en' => array( 'Projects', 'Our Projects' ), 'nav_contact_en' => array( 'Contact', 'Contact Us' ) ) as $key => $pair ) {
+			if ( isset( $options[ $key ] ) && $pair[0] === trim( $options[ $key ] ) ) { $options[ $key ] = $pair[1]; $changed = true; }
+		}
+		if ( $changed ) { update_option( 'hallel_content', $options ); }
+	}
+	if ( function_exists( 'pll_get_post' ) ) {
+		$about = get_page_by_path( 'about' );
+		$about_en = $about ? (int) pll_get_post( $about->ID, 'en' ) : 0;
+		$vals = $about_en ? get_post_meta( $about_en, '_hallel_about_content', true ) : null;
+		if ( is_array( $vals ) && isset( $vals['hero_1'] ) && 'About us' === trim( $vals['hero_1'] ) ) {
+			$vals['hero_1'] = 'About Us';
+			update_post_meta( $about_en, '_hallel_about_content', $vals );
+		}
+	}
+	update_option( 'hallel_copy_rev5', 1 );
+} );
+

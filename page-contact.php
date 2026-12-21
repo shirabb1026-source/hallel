@@ -7,7 +7,7 @@ get_header();
 <main class="inner-page contact-page">
 	<section class="contact-stage">
 		<div class="contact-stage__intro">
-			<p class="inner-kicker"><?php echo esc_html( hallel_t( 'צור קשר', 'Contact' ) ); ?></p>
+			<p class="inner-kicker"><?php echo esc_html( hallel_t( 'צור קשר', 'Contact Us' ) ); ?></p>
 			<h1><?php echo esc_html( hallel_t( 'יש לכם משהו', 'Have something' ) ); ?><br><span><?php echo esc_html( hallel_t( 'שאתם רוצים לספר?', 'you want to tell us?' ) ); ?></span></h1>
 			<p><?php echo esc_html( hallel_t( 'כתבו לנו. לא צריך ניסוח מושלם ולא צריך להגיע עם הכול סגור. מספיק להתחיל משיחה.', 'Write to us. You don\'t need perfect wording or to have it all figured out. Let\'s start with a conversation.' ) ); ?></p>
 			<div class="contact-stage__note"><p><?php echo esc_html( hallel_t( 'אנחנו קוראים כל פנייה וחוזרים בהקדם.', 'We read every message and will get back to you soon.' ) ); ?></p></div>
