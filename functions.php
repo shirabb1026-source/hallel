@@ -164,7 +164,9 @@ function hallel_nav_is_current( $url ) {
  $target = trailingslashit( wp_parse_url( $url, PHP_URL_PATH ) ?: '/' );
  $current_url = is_post_type_archive('hallel_article') ? get_post_type_archive_link('hallel_article') : get_permalink();
  $current = trailingslashit( wp_parse_url( $current_url, PHP_URL_PATH ) ?: '/' );
- return $target === $current || ( $target !== '/' && strpos( $current, $target ) === 0 );
+ // The (English) home page, e.g. /en/, is a prefix of every page in that language: match it exactly.
+ $home = trailingslashit( wp_parse_url( function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' ), PHP_URL_PATH ) ?: '/' );
+ return $target === $current || ( $target !== '/' && $target !== $home && strpos( $current, $target ) === 0 );
 }
 add_filter( 'wp_nav_menu_objects', function ( $items, $args ) {
  if ( $args->theme_location !== 'primary' ) return $items;
