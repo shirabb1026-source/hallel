@@ -20,8 +20,8 @@ $hallel_bank = array(
 	<section class="contact-stage">
 		<div class="contact-stage__intro">
 			<p class="inner-kicker"><?php echo esc_html( hallel_t( 'תרומה', 'Donate' ) ); ?></p>
-			<h1><?php echo esc_html( hallel_t( 'עוזרים לסיפור', 'Help the next story' ) ); ?><br><span><?php echo esc_html( hallel_t( 'הבא להגיע למסך.', 'reach the screen.' ) ); ?></span></h1>
-			<p><?php echo esc_html( hallel_t( 'אפשרות התרומה המקוונת באתר עדיין בבנייה. בינתיים אפשר לתרום בהעברה בנקאית בלבד, לחשבון הקרן שמופיע כאן.', 'Online donations are still being set up. In the meantime, you can donate by bank transfer only, to the Foundation\'s account below.' ) ); ?></p>
+			<h1><?php echo esc_html( hallel_t( 'רוצים להיות', 'Want to be' ) ); ?><br><span><?php echo esc_html( hallel_t( 'חלק מהסיפור?', 'part of the story?' ) ); ?></span></h1>
+			<p><?php echo esc_html( hallel_t( 'כל תרומה עוזרת ליוצרים להפוך רעיון לסרט, ולהביא סיפורים חדשים מהחיים כאן אל המסך. אנחנו עדיין מסיימים להכין את אפשרות התרומה המקוונת, אז בינתיים אפשר לתרום בהעברה בנקאית לחשבון של הקרן.', 'Every donation helps creators turn an idea into a film, and brings new stories from life here to the screen. We\'re still finishing our online donation option, so for now you can donate by bank transfer to the Foundation\'s account.' ) ); ?></p>
 			<div class="donate-bank" aria-labelledby="donate-bank-title">
 				<h2 id="donate-bank-title"><?php echo esc_html( hallel_t( 'פרטי החשבון להעברה', 'Bank transfer details' ) ); ?></h2>
 				<dl>
@@ -32,14 +32,14 @@ $hallel_bank = array(
 					<?php endforeach; ?>
 				</dl>
 			</div>
-			<div class="contact-stage__note"><p><?php echo esc_html( hallel_t( 'אחרי ההעברה, מלאו את הפרטים בטופס ונשלח לכם קבלה למייל.', 'After your transfer, fill in the form and we will email you a receipt.' ) ); ?></p></div>
+			<div class="contact-stage__note"><p><?php echo esc_html( hallel_t( 'העברתם? ספרו לנו בטופס מי אתם, ונשלח לכם קבלה למייל.', 'Made a transfer? Tell us who you are in the form, and we\'ll email you a receipt.' ) ); ?></p></div>
 		</div>
 		<div class="contact-card" id="donate-form">
-			<h2 class="donate-form__title"><?php echo esc_html( hallel_t( 'פרטי התורם', 'Your details' ) ); ?></h2>
+			<h2 class="donate-form__title"><?php echo esc_html( hallel_t( 'ספרו לנו על התרומה', 'Tell us about your donation' ) ); ?></h2>
 			<?php if ( isset( $_GET['donation'] ) ) :
 				$hallel_is_sent = 'sent' === sanitize_key( wp_unslash( $_GET['donation'] ) );
 				$hallel_notice  = $hallel_is_sent
-					? hallel_t( 'תודה רבה על התרומה! קיבלנו את הפרטים, והקבלה תישלח למייל שמסרתם אחרי שנאשר את קבלת ההעברה.', 'Thank you for your donation! We have your details and will email your receipt once we confirm the transfer.' )
+					? hallel_t( 'תודה מכל הלב! קיבלנו את הפרטים, וברגע שנראה שההעברה נכנסה נשלח לכם קבלה למייל.', 'Thank you so much! We have your details, and we\'ll email your receipt as soon as we see the transfer come in.' )
 					: hallel_t( 'משהו לא הסתדר בשליחה. נסו שוב או כתבו לנו דרך עמוד צור קשר.', 'Something went wrong. Please try again or write to us through the contact page.' );
 			?>
 			<p class="contact-card__notice" role="status"><?php echo esc_html( $hallel_notice ); ?></p>
