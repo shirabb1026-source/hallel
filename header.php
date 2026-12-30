@@ -17,7 +17,7 @@
 <header class="site-header">
 	<div class="site-header__inner">
 
-		<a class="site-donate" href="<?php echo esc_url( hallel_content_url( 'header_cta_url' ) ); ?>">
+		<a class="site-donate" href="<?php echo esc_url( hallel_donate_url() ); ?>">
 			<span><?php echo esc_html( hallel_content_value( 'header_cta_text' ) ); ?></span>
 			<svg viewBox="0 0 33 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 				<path d="M32 4H1M1 4L5 1M1 4L5 7" stroke="#01294b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

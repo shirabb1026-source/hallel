@@ -66,6 +66,14 @@ function hallel_content_schema() {
 		'closing_form' => array( 'label' => 'עמוד הבית — סיום וטופס הגשה', 'fields' => array(
 			'closing_wordmark' => array( 'סיום — תמונת לוגו', 'media', 'assets/images/story-wordmark.png' ), 'form_title' => array( 'טופס — כותרת', 'text', 'הגשת' ), 'form_title_accent' => array( 'טופס — מילה בצבע', 'text', 'מועמדות' ), 'form_name' => array( 'טופס — שם', 'text', 'שם' ), 'form_phone' => array( 'טופס — טלפון', 'text', 'טלפון' ), 'form_email' => array( 'טופס — אימייל', 'text', 'אימייל' ), 'form_message' => array( 'טופס — הודעה', 'text', 'הודעה' ), 'form_submit' => array( 'טופס — כפתור', 'text', 'שלח' ), 'form_notice_success' => array( 'טופס — הודעת הצלחה', 'text', 'ההודעה נשלחה בהצלחה. נחזור אליך בהקדם.' ), 'form_notice_error' => array( 'טופס — הודעת שגיאה', 'text', 'לא הצלחנו לשלוח את ההודעה. אפשר לנסות שוב.' ),
 		) ),
+		'donate' => array( 'label' => 'עמוד תרומה — פרטי חשבון להעברה בנקאית', 'fields' => array(
+			'donate_bank_holder' => array( 'שם בעל החשבון', 'text', '' ),
+			'donate_bank_name' => array( 'בנק', 'text', '' ),
+			'donate_bank_branch' => array( 'מספר סניף', 'text', '' ),
+			'donate_bank_account' => array( 'מספר חשבון', 'text', '' ),
+			'donate_iban' => array( 'IBAN (להעברות מחו״ל, לא חובה)', 'text', '' ),
+			'donate_swift' => array( 'SWIFT / BIC (להעברות מחו״ל, לא חובה)', 'text', '' ),
+		) ),
 		'footer' => array( 'label' => 'פוטר', 'fields' => array(
 			'footer_logo' => array( 'לוגו', 'media', 'assets/images/footer-logo.png' ), 'footer_reel' => array( 'תמונת סליל', 'media', 'assets/images/footer-reel.png' ),
 			'footer_accessibility' => array( 'הצהרת נגישות', 'text', 'הצהרת נגישות' ), 'footer_accessibility_url' => array( 'קישור הצהרה', 'url', '#' ), 'footer_privacy' => array( 'מדיניות פרטיות', 'text', 'מדיניות פרטיות' ), 'footer_privacy_url' => array( 'קישור מדיניות', 'url', '#' ),
@@ -76,13 +84,13 @@ function hallel_content_schema() {
 
 function hallel_home_groups() {
 	$schema = hallel_content_schema();
-	unset( $schema['header'], $schema['footer'] );
+	unset( $schema['header'], $schema['footer'], $schema['donate'] );
 	return $schema;
 }
 
 function hallel_global_groups() {
 	$schema = hallel_content_schema();
-	return array( 'header' => $schema['header'], 'footer' => $schema['footer'] );
+	return array( 'header' => $schema['header'], 'donate' => $schema['donate'], 'footer' => $schema['footer'] );
 }
 
 function hallel_home_page_id() {

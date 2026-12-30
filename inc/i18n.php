@@ -438,3 +438,36 @@ add_action( 'admin_init', function () {
 	update_option( 'hallel_copy_rev6', 1 );
 } );
 
+
+/**
+ * Donate button: a link entered under "הדר ופוטר" wins. Otherwise, once the
+ * bank details are filled in, the donation page in the current language;
+ * until then the old default (#contact).
+ */
+function hallel_donate_url() {
+	$value = trim( (string) hallel_content_value( 'header_cta_url' ) );
+	if ( '' !== $value && '#' !== $value && '#contact' !== $value ) { return hallel_content_url( 'header_cta_url' ); }
+	$fallback = hallel_content_url( 'header_cta_url' );
+	if ( '' === trim( (string) hallel_content_value( 'donate_bank_account' ) ) && '' === trim( (string) hallel_content_value( 'donate_iban' ) ) ) { return $fallback; }
+	$page = get_page_by_path( 'donate' );
+	if ( ! $page || 'publish' !== $page->post_status ) { return $fallback; }
+	$id = (int) $page->ID;
+	if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) && hallel_is_en() ) {
+		$id = (int) pll_get_post( $id, pll_current_language() );
+		if ( ! $id || 'publish' !== get_post_status( $id ) ) { return $fallback; }
+	}
+	return get_permalink( $id );
+}
+
+/** One time: mark the English donation page as English and link it to the Hebrew one. */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_donate_pages_rev', 0 ) >= 1 || ! function_exists( 'pll_set_post_language' ) || ! function_exists( 'pll_save_post_translations' ) ) { return; }
+	$he = get_page_by_path( 'donate' );
+	$en = get_page_by_path( 'make-a-donation' );
+	if ( ! $he || ! $en ) { return; }
+	$default = function_exists( 'pll_default_language' ) ? pll_default_language() : 'he';
+	pll_set_post_language( $he->ID, $default );
+	pll_set_post_language( $en->ID, 'en' );
+	pll_save_post_translations( array( $default => (int) $he->ID, 'en' => (int) $en->ID ) );
+	update_option( 'hallel_donate_pages_rev', 1 );
+} );

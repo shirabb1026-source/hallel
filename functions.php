@@ -56,7 +56,7 @@ function hallel_body_classes( $classes ) {
 	if ( hallel_is_about_page() ) {
 		$classes[] = 'hallel-about-page';
 	}
-	if ( is_page( array( 'projects', 'kamim-mehadash', 'contact' ) ) || is_page_template( array( 'page-projects.php', 'page-contact.php' ) ) || is_post_type_archive('hallel_article') || is_singular('hallel_article') || is_singular('hallel_project') || is_post_type_archive('hallel_project') ) {
+	if ( is_page( array( 'projects', 'kamim-mehadash', 'contact' ) ) || is_page_template( array( 'page-projects.php', 'page-contact.php', 'page-donate.php' ) ) || is_post_type_archive('hallel_article') || is_singular('hallel_article') || is_singular('hallel_project') || is_post_type_archive('hallel_project') ) {
 		$classes[] = 'hallel-inner-page';
 	}
 	// Plain text pages (page.php) share the inner-page header styling.
@@ -92,6 +92,45 @@ function hallel_handle_application() {
 	wp_safe_redirect( add_query_arg( 'application', $sent ? 'sent' : 'error', $return_url ) );
 	exit;
 }
+/** Donor details after a bank transfer: sent to the site's admin address so a receipt can be issued. */
+function hallel_handle_donation() {
+	$return_url = isset( $_POST['return_url'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['return_url'] ) ), home_url( '/' ) ) : home_url( '/' );
+	$redirect = add_query_arg( 'donation', 'error', $return_url ) . '#donate-form';
+	if ( ! isset( $_POST['hallel_donation_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hallel_donation_nonce'] ) ), 'hallel_donation' ) ) {
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+	if ( ! empty( $_POST['donor-website'] ) ) {
+		wp_safe_redirect( add_query_arg( 'donation', 'sent', $return_url ) . '#donate-form' );
+		exit;
+	}
+	$field = function ( $key, $textarea = false ) {
+		if ( ! isset( $_POST[ $key ] ) ) { return ''; }
+		$value = wp_unslash( $_POST[ $key ] );
+		return $textarea ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+	};
+	$name    = $field( 'donor-name' );
+	$phone   = $field( 'donor-phone' );
+	$email   = isset( $_POST['donor-email'] ) ? sanitize_email( wp_unslash( $_POST['donor-email'] ) ) : '';
+	$amount  = $field( 'donor-amount' );
+	$date    = $field( 'donor-date' );
+	$ref     = $field( 'donor-reference' );
+	$message = $field( 'donor-message', true );
+	if ( '' === $name || '' === $phone || ! is_email( $email ) || '' === $amount ) {
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+	$body = sprintf(
+		"תרומה בהעברה בנקאית — פרטי התורם לשליחת קבלה\n\nשם: %s\nטלפון: %s\nאימייל לקבלה: %s\nסכום: %s\nתאריך ההעברה: %s\nאסמכתא: %s\n\nהערה:\n%s",
+		$name, $phone, $email, $amount, $date ? $date : '—', $ref ? $ref : '—', $message ? $message : '—'
+	);
+	$sent = wp_mail( get_option( 'admin_email' ), 'תרומה בהעברה בנקאית מאתר קרן הלל', $body, array( 'Reply-To: ' . $email ) );
+	wp_safe_redirect( add_query_arg( 'donation', $sent ? 'sent' : 'error', $return_url ) . '#donate-form' );
+	exit;
+}
+add_action( 'admin_post_nopriv_hallel_donation', 'hallel_handle_donation' );
+add_action( 'admin_post_hallel_donation', 'hallel_handle_donation' );
+
 add_action( 'admin_post_nopriv_hallel_application', 'hallel_handle_application' );
 add_action( 'admin_post_hallel_application', 'hallel_handle_application' );
 
