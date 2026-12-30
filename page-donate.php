@@ -63,13 +63,13 @@ $hallel_bank = array(
 							<input type="hidden" name="return_url" value="<?php echo esc_url( get_permalink() ); ?>">
 							<?php wp_nonce_field( 'hallel_donation', 'hallel_donation_nonce' ); ?>
 							<div class="apply-form__trap" aria-hidden="true"><label for="donor-website"><?php echo esc_html( hallel_t( 'אתר', 'Website' ) ); ?></label><input type="text" id="donor-website" name="donor-website" tabindex="-1" autocomplete="off"></div>
-							<label for="donor-name"><?php echo esc_html( hallel_t( 'שם מלא', 'Full name' ) ); ?></label><input id="donor-name" name="donor-name" type="text" autocomplete="name" required>
-							<label for="donor-phone"><?php echo esc_html( hallel_t( 'טלפון', 'Phone' ) ); ?></label><input id="donor-phone" name="donor-phone" type="tel" autocomplete="tel" required>
-							<label for="donor-email"><?php echo esc_html( hallel_t( 'אימייל (לשליחת הקבלה)', 'Email (for your receipt)' ) ); ?></label><input id="donor-email" name="donor-email" type="email" autocomplete="email" required>
-							<label for="donor-amount"><?php echo esc_html( hallel_t( 'כמה העברתם?', 'Amount transferred' ) ); ?></label><input id="donor-amount" name="donor-amount" type="text" inputmode="decimal" required>
-							<label for="donor-date"><?php echo esc_html( hallel_t( 'תאריך ההעברה', 'Transfer date' ) ); ?></label><input id="donor-date" name="donor-date" type="date">
-							<label for="donor-reference"><?php echo esc_html( hallel_t( 'מספר אסמכתא (לא חובה)', 'Transfer reference (optional)' ) ); ?></label><input id="donor-reference" name="donor-reference" type="text">
-							<label for="donor-message"><?php echo esc_html( hallel_t( 'הערה (לא חובה)', 'Note (optional)' ) ); ?></label><textarea id="donor-message" name="donor-message" rows="3"></textarea>
+							<div class="donate-field"><label for="donor-name"><?php echo esc_html( hallel_t( 'שם מלא', 'Full name' ) ); ?></label><input id="donor-name" name="donor-name" type="text" autocomplete="name" required></div>
+							<div class="donate-field"><label for="donor-phone"><?php echo esc_html( hallel_t( 'טלפון', 'Phone' ) ); ?></label><input id="donor-phone" name="donor-phone" type="tel" autocomplete="tel" required></div>
+							<div class="donate-field"><label for="donor-email"><?php echo esc_html( hallel_t( 'אימייל (לשליחת הקבלה)', 'Email (for your receipt)' ) ); ?></label><input id="donor-email" name="donor-email" type="email" autocomplete="email" required></div>
+							<div class="donate-field"><label for="donor-amount"><?php echo esc_html( hallel_t( 'כמה העברתם?', 'Amount transferred' ) ); ?></label><input id="donor-amount" name="donor-amount" type="text" inputmode="decimal" required></div>
+							<div class="donate-field"><label for="donor-date"><?php echo esc_html( hallel_t( 'תאריך ההעברה', 'Transfer date' ) ); ?></label><input id="donor-date" name="donor-date" type="date"></div>
+							<div class="donate-field"><label for="donor-reference"><?php echo esc_html( hallel_t( 'מספר אסמכתא (לא חובה)', 'Transfer reference (optional)' ) ); ?></label><input id="donor-reference" name="donor-reference" type="text"></div>
+							<div class="donate-field donate-field--wide"><label for="donor-message"><?php echo esc_html( hallel_t( 'הערה (לא חובה)', 'Note (optional)' ) ); ?></label><textarea id="donor-message" name="donor-message" rows="3"></textarea></div>
 							<p class="donate-form__privacy"><?php echo wp_kses_post( sprintf( hallel_t( 'הפרטים משמשים רק לאישור התרומה ולשליחת הקבלה. פרטים נוספים ב<a href="%s">מדיניות הפרטיות</a>.', 'Your details are used only to confirm the donation and send your receipt. See our <a href="%s">privacy policy</a>.' ), esc_url( hallel_legal_url( 'footer_privacy' ) ) ) ); ?></p>
 							<button class="inner-button" type="submit"><?php echo esc_html( hallel_t( 'שליחת הפרטים', 'Send details' ) ); ?> <span aria-hidden="true"><?php echo hallel_arrow(); ?></span></button>
 						</form>
