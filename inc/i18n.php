@@ -105,7 +105,7 @@ function hallel_en_defaults() {
 			'init_4_title' => 'Film development and production',
 			'init_4_text' => 'Supporting the development and production of films with meaningful content that bring different stories and perspectives to the forefront.',
 			'projects_title' => 'Our', 'projects_accent' => 'projects',
-			'projects_sub' => 'Initiatives that make room for new voices and help creators turn their story into a work of art.',
+			'projects_sub' => 'This is what it looks like on the ground: projects that give new voices a place and help stories become films.',
 			'partners_title' => 'Our', 'partners_accent' => 'partners', 'partners_sub' => 'Partners on the journey, in creation and in impact.',
 			'partner_1_alt' => 'Sha\'ar HaNegev', 'partner_2_alt' => 'Darca', 'partner_3_alt' => 'Film School', 'partner_4_alt' => 'Ma\'aleh', 'partner_5_alt' => 'Kfar Aza', 'partner_6_alt' => 'Sapir College',
 			'trustees_title' => 'Board of', 'trustees_accent' => 'Trustees',
@@ -119,7 +119,7 @@ function hallel_en_defaults() {
 			'ourstory_text_1' => 'Our story was born from the realization that the soundtrack of Israeli cinema had become too one-note over the years, leaving many voices and stories outside.',
 			'ourstory_text_2' => 'The Hallel Foundation is here to throw the doors wide open, to give new voices legitimacy and to bring the true mosaic of who we all are to the screen.',
 			'ourstory_tagline' => 'Hallel Foundation. Israeli cinema, unapologetic.',
-			'form_title' => 'Submit your', 'form_title_accent' => 'application',
+			'form_title' => 'Have a story?', 'form_title_accent' => 'Tell us.',
 			'form_name' => 'Name', 'form_phone' => 'Phone', 'form_email' => 'Email', 'form_message' => 'Message', 'form_submit' => 'Send',
 			'form_notice_success' => 'Your message was sent. We\'ll get back to you soon.',
 			'form_notice_error' => 'We couldn\'t send your message. Please try again.',
@@ -471,3 +471,32 @@ add_action( 'admin_init', function () {
 	pll_save_post_translations( array( $default => (int) $he->ID, 'en' => (int) $en->ID ) );
 	update_option( 'hallel_donate_pages_rev', 1 );
 } );
+
+/** One time: new wording for the projects intro and the application form (both languages). */
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'hallel_copy_rev7', 0 ) >= 1 ) { return; }
+	$home = (int) get_option( 'page_on_front' );
+	$pages = array( 'he' => $home, 'en' => ( $home && function_exists( 'pll_get_post' ) ) ? (int) pll_get_post( $home, 'en' ) : 0 );
+	$changes = array(
+		'he' => array(
+			'projects_sub' => array( 'המיזמים שנועדו לתת מקום לקולות חדשים ולעזור ליוצרים להפוך את הסיפור שלהם ליצירה.', 'כך זה נראה בשטח: מיזמים שנותנים לקולות חדשים מקום, ועוזרים לסיפורים להפוך לסרטים.' ),
+			'form_title' => array( 'הגשת', 'יש לכם סיפור?' ),
+			'form_title_accent' => array( 'מועמדות', 'ספרו לנו' ),
+			'form_submit' => array( 'שלח', 'שליחה' ),
+		),
+		'en' => array(
+			'projects_sub' => array( 'Initiatives that make room for new voices and help creators turn their story into a work of art.', 'This is what it looks like on the ground: projects that give new voices a place and help stories become films.' ),
+			'form_title' => array( 'Submit your', 'Have a story?' ),
+			'form_title_accent' => array( 'application', 'Tell us.' ),
+		),
+	);
+	foreach ( $pages as $lang => $id ) {
+		if ( ! $id ) { continue; }
+		foreach ( $changes[ $lang ] as $key => $pair ) {
+			$v = get_post_meta( $id, '_hallel_' . $key, true );
+			if ( '' !== $v && trim( wp_strip_all_tags( $v ) ) === $pair[0] ) { update_post_meta( $id, '_hallel_' . $key, $pair[1] ); }
+		}
+	}
+	update_option( 'hallel_copy_rev7', 1 );
+} );
+
