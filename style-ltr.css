@@ -4,7 +4,7 @@ Theme Name: Hallel
 Theme URI: https://hallel.local
 Author: Keren Hallel
 Description: ערכת עיצוב מותאמת אישית לקרן הלל, בהשראת מסמך העיצוב ב-Figma.
-Version: 0.7.6
+Version: 0.7.7
 Text Domain: hallel
 GitHub Theme URI: shirabb1026-source/hallel
 Primary Branch: main
@@ -2863,30 +2863,28 @@ body.hallel-inner-page .inner-closing>p{
 .legal-page .article-content ul{list-style:disc;}
 .legal-page .article-content li::marker{color:var(--cyan);}
 
-/* Donation page (bank transfer for now): intro, then two numbered steps. */
-.donate-stage{background:var(--navy-deep);color:#fff;padding:clamp(150px,13vw,230px) 6vw clamp(80px,8vw,140px);}
-.donate-intro,.donate-steps{max-width:880px;margin-inline:auto;}
-.donate-intro{margin-bottom:clamp(56px,6vw,96px);}
-.donate-intro h1{margin:0;font-size:clamp(58px,7.2vw,126px);}
-.donate-intro h1 span{color:var(--cyan);}
-.donate-intro>p:not(.inner-kicker){max-width:640px;margin:34px 0 0;font:400 clamp(18px,1.25vw,23px)/1.65 var(--font-body);}
-.donate-steps{list-style:none;margin-block:0;padding:0;display:grid;gap:clamp(56px,5vw,88px);}
+/* Donation page (bank transfer for now): the inner-page banner, then two numbered steps on white. */
+.donate-hero{min-height:70svh;padding-bottom:150px;}
+.donate-hero h1 span{color:var(--cyan);}
+.donate-hero .article-hero__copy>p:not(.inner-kicker){max-width:640px;}
+.donate-body{background:#fff;color:var(--navy);padding:clamp(70px,7vw,120px) 6vw clamp(90px,8vw,140px);}
+.donate-steps{list-style:none;max-width:900px;margin:0 auto;padding:0;display:grid;gap:clamp(56px,5vw,88px);}
 .donate-step{display:grid;grid-template-columns:58px 1fr;gap:28px;align-items:start;}
-.donate-step__num{display:grid;place-items:center;width:58px;height:58px;border:2px solid var(--cyan);border-radius:50%;color:var(--cyan);font:700 26px/1 var(--font-display);}
-.donate-step__body h2{margin:6px 0 12px;font-size:clamp(32px,3vw,52px);line-height:1.05;}
-.donate-step__body>p{margin:0 0 26px;max-width:640px;font:400 clamp(17px,1.15vw,21px)/1.6 var(--font-body);color:rgba(255,255,255,.82);}
-.donate-bank{padding:24px 28px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.04);}
+.donate-step__num{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--cyan);color:var(--navy);font:700 26px/1 var(--font-display);}
+.donate-step__body h2{margin:6px 0 12px;color:var(--navy);font-size:clamp(32px,3vw,52px);line-height:1.05;}
+.donate-step__body>p{margin:0 0 26px;max-width:640px;color:rgba(1,41,75,.78);font:400 clamp(17px,1.15vw,21px)/1.6 var(--font-body);}
+.donate-bank{padding:28px 32px;background:#f4f6f7;color:var(--navy);}
 .donate-bank dl{margin:0;display:grid;gap:10px;}
-.donate-bank dl>div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:8px;}
+.donate-bank dl>div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(1,41,75,.12);padding-bottom:8px;}
 .donate-bank dl>div:last-child{border-bottom:0;padding-bottom:0;}
-.donate-bank dt{font:400 15px/1.5 var(--font-body);opacity:.8;}
+.donate-bank dt{font:400 15px/1.5 var(--font-body);opacity:.7;}
 .donate-bank dd{margin:0;font:700 16px/1.5 var(--font-body);user-select:all;}
-.donate-card{padding:clamp(28px,3vw,48px);}
+.donate-card{padding:clamp(28px,3vw,48px);background:#f4f6f7;box-shadow:none;}
 .donate-form__privacy{font:400 13px/1.6 var(--font-body);opacity:.75;margin:6px 0 16px;}
 .donate-form__privacy a{color:inherit;text-decoration:underline;}
 @media(max-width:900px){
-  .donate-stage{padding:140px 20px 80px;}
-  .donate-intro h1{font-size:clamp(48px,13vw,76px);}
+  .donate-hero{min-height:560px;padding-bottom:120px;}
+  .donate-body{padding:56px 20px 80px;}
   .donate-step{grid-template-columns:40px 1fr;gap:14px;}
   .donate-step__num{width:40px;height:40px;font-size:19px;}
   .donate-step__body h2{margin-top:2px;}

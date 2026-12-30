@@ -17,13 +17,16 @@ $hallel_bank = array(
 );
 ?>
 <main class="inner-page contact-page donate-page">
-	<section class="donate-stage">
-		<header class="donate-intro">
+	<section class="article-hero site-banner-diagonal donate-hero">
+		<div class="article-hero__copy">
 			<p class="inner-kicker"><?php echo esc_html( hallel_t( 'תרומה', 'Donate' ) ); ?></p>
 			<h1><?php echo esc_html( hallel_t( 'רוצים להיות', 'Want to be' ) ); ?><br><span><?php echo esc_html( hallel_t( 'חלק מהסיפור?', 'part of the story?' ) ); ?></span></h1>
 			<p><?php echo esc_html( hallel_t( 'כל תרומה עוזרת ליוצרים להפוך רעיון לסרט, ולהביא סיפורים חדשים מהחיים כאן אל המסך. אנחנו עדיין מסיימים להכין את אפשרות התרומה המקוונת, אז בינתיים אפשר לתרום בהעברה בנקאית לחשבון של הקרן.', 'Every donation helps creators turn an idea into a film, and brings new stories from life here to the screen. We\'re still finishing our online donation option, so for now you can donate by bank transfer to the Foundation\'s account.' ) ); ?></p>
-		</header>
+		</div>
+	</section>
+	<div class="site-banner-filmstrip" aria-hidden="true"></div>
 
+	<section class="donate-body">
 		<ol class="donate-steps">
 			<li class="donate-step">
 				<span class="donate-step__num" aria-hidden="true">1</span>
